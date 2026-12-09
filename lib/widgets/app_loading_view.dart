@@ -304,7 +304,7 @@ class _AppLoadingViewState extends State<AppLoadingView>
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'v1.1.1',
+                    'v1.1.2',
                     style: GoogleFonts.outfit(
                       fontSize: 10,
                       fontWeight: FontWeight.w500,

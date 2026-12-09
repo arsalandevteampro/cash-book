@@ -6,6 +6,7 @@ import '../services/settings_service.dart';
 import '../services/app_lock_service.dart';
 import 'backup_settings_screen.dart';
 import 'app_lock_screen.dart';
+import 'whatsapp_template_settings_screen.dart';
 import '../features/more_apps/presentation/widgets/more_apps_list_widget.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -87,6 +88,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             _buildBackupSetting(context),
             const SizedBox(height: 20),
             _buildSecuritySetting(context),
+            const SizedBox(height: 20),
+            _buildWhatsAppReminderSetting(context),
 
             const SizedBox(height: 24),
             const Divider(),
@@ -111,7 +114,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               builder: (context, snapshot) {
                 final version = snapshot.data != null
                     ? 'Version ${snapshot.data!.version} (${snapshot.data!.buildNumber})'
-                    : 'Version 1.1.1';
+                    : 'Version 1.1.2';
 
                 return ListTile(
                   contentPadding: EdgeInsets.zero,
@@ -133,7 +136,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     showAboutDialog(
                       context: context,
                       applicationName: 'Cash Book',
-                      applicationVersion: snapshot.data?.version ?? '1.1.1',
+                      applicationVersion: snapshot.data?.version ?? '1.1.2',
                       applicationLegalese: '© 2024 Your Company',
                       children: <Widget>[
                         const SizedBox(height: 15),
@@ -673,6 +676,42 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         );
       },
+    );
+  }
+
+  Widget _buildWhatsAppReminderSetting(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Follow-up Reminders', style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: const Color(0xFF25D366).withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: const Icon(
+              Icons.chat_bubble_outline_rounded,
+              color: Color(0xFF25D366),
+              size: 20,
+            ),
+          ),
+          title: const Text('WhatsApp Reminder Templates'),
+          subtitle: const Text('Customize default & personal reminder messages'),
+          trailing: const Icon(Icons.chevron_right_rounded),
+          onTap: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) => const WhatsAppTemplateSettingsScreen(),
+              ),
+            );
+          },
+        ),
+      ],
     );
   }
 }

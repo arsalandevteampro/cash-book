@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'database_service.dart';
 import 'package:intl/intl.dart';
+import '../utils/follow_up_launcher.dart';
 
 class SettingsService with ChangeNotifier {
   String _currencySymbol = 'Rs';
@@ -13,6 +14,8 @@ class SettingsService with ChangeNotifier {
   List<Map<String, String>> _customCurrencies = [];
   int _lastBackupTimestamp = 0;
   String _backupFrequency = 'Never';
+  String? _reminderTemplateToReceive;
+  String? _reminderTemplateToPay;
 
   String get currencySymbol => _currencySymbol;
   String get theme => _theme;
@@ -24,6 +27,12 @@ class SettingsService with ChangeNotifier {
   List<Map<String, String>> get customCurrencies => _customCurrencies;
   int get lastBackupTimestamp => _lastBackupTimestamp;
   String get backupFrequency => _backupFrequency;
+  String get reminderTemplateToReceive =>
+      _reminderTemplateToReceive ?? FollowUpLauncher.defaultToReceiveTemplate;
+  String get reminderTemplateToPay =>
+      _reminderTemplateToPay ?? FollowUpLauncher.defaultToPayTemplate;
+  bool get hasCustomReminderTemplate =>
+      _reminderTemplateToReceive != null || _reminderTemplateToPay != null;
 
   // Initialize with Hive database
   Future<void> initialize() async {
@@ -38,6 +47,8 @@ class SettingsService with ChangeNotifier {
       _customCurrencies = DatabaseService.getCustomCurrencies();
       _lastBackupTimestamp = DatabaseService.getSetting<int>('lastBackupTimestamp') ?? 0;
       _backupFrequency = DatabaseService.getSetting<String>('backupFrequency') ?? 'Never';
+      _reminderTemplateToReceive = DatabaseService.getSetting<String>('reminderTemplateToReceive');
+      _reminderTemplateToPay = DatabaseService.getSetting<String>('reminderTemplateToPay');
 
       _setError(null);
       if (kDebugMode) {
@@ -265,6 +276,50 @@ class SettingsService with ChangeNotifier {
 
   void clearError() {
     _setError(null);
+  }
+
+  Future<void> setReminderTemplateToReceive(String? template) async {
+    try {
+      final clean = template?.trim();
+      if (clean == null || clean.isEmpty || clean == FollowUpLauncher.defaultToReceiveTemplate) {
+        await DatabaseService.updateSetting('reminderTemplateToReceive', null);
+        _reminderTemplateToReceive = null;
+      } else {
+        await DatabaseService.updateSetting('reminderTemplateToReceive', clean);
+        _reminderTemplateToReceive = clean;
+      }
+      notifyListeners();
+    } catch (e) {
+      _setError('Failed to update reminder template: $e');
+    }
+  }
+
+  Future<void> setReminderTemplateToPay(String? template) async {
+    try {
+      final clean = template?.trim();
+      if (clean == null || clean.isEmpty || clean == FollowUpLauncher.defaultToPayTemplate) {
+        await DatabaseService.updateSetting('reminderTemplateToPay', null);
+        _reminderTemplateToPay = null;
+      } else {
+        await DatabaseService.updateSetting('reminderTemplateToPay', clean);
+        _reminderTemplateToPay = clean;
+      }
+      notifyListeners();
+    } catch (e) {
+      _setError('Failed to update reminder template: $e');
+    }
+  }
+
+  Future<void> resetReminderTemplates() async {
+    try {
+      await DatabaseService.updateSetting('reminderTemplateToReceive', null);
+      await DatabaseService.updateSetting('reminderTemplateToPay', null);
+      _reminderTemplateToReceive = null;
+      _reminderTemplateToPay = null;
+      notifyListeners();
+    } catch (e) {
+      _setError('Failed to reset reminder templates: $e');
+    }
   }
 
   // Refresh settings from database

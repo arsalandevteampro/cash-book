@@ -9,6 +9,7 @@ import '../services/settings_service.dart';
 import '../services/transaction_service.dart';
 import '../utils/follow_up_launcher.dart';
 import 'add_follow_up_screen.dart';
+import 'whatsapp_template_settings_screen.dart';
 
 enum FollowUpFilter {
   allPending,
@@ -118,6 +119,17 @@ class _FollowUpsScreenState extends State<FollowUpsScreen> {
                   _isSearching = true;
                 }
               });
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.tune_rounded),
+            tooltip: 'WhatsApp Reminder Templates',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const WhatsAppTemplateSettingsScreen(),
+                ),
+              );
             },
           ),
           IconButton(
@@ -599,10 +611,20 @@ class _FollowUpsScreenState extends State<FollowUpsScreen> {
                     } else if (val == 'delete') {
                       _confirmDelete(context, item.id);
                     } else if (val == 'copy') {
+                      final settings = context.read<SettingsService>();
+                      final txService = context.read<TransactionService>();
+                      final customTemplate = item.type == FollowUpType.toReceive
+                          ? settings.reminderTemplateToReceive
+                          : settings.reminderTemplateToPay;
+                      final bookName = txService.currentBookName.isNotEmpty
+                          ? txService.currentBookName
+                          : 'Cash Book';
                       FollowUpLauncher.copyReminder(
                         context,
                         followUp: item,
                         currencySymbol: currencySymbol,
+                        customTemplate: customTemplate,
+                        bookName: bookName,
                       );
                     } else if (val == 'snooze_1d') {
                       await context
@@ -810,11 +832,23 @@ class _FollowUpsScreenState extends State<FollowUpsScreen> {
                     ),
                     const SizedBox(width: 6),
                     IconButton(
-                      onPressed: () => FollowUpLauncher.openWhatsApp(
-                        context,
-                        followUp: item,
-                        currencySymbol: currencySymbol,
-                      ),
+                      onPressed: () {
+                        final settings = context.read<SettingsService>();
+                        final txService = context.read<TransactionService>();
+                        final customTemplate = item.type == FollowUpType.toReceive
+                            ? settings.reminderTemplateToReceive
+                            : settings.reminderTemplateToPay;
+                        final bookName = txService.currentBookName.isNotEmpty
+                            ? txService.currentBookName
+                            : 'Cash Book';
+                        FollowUpLauncher.openWhatsApp(
+                          context,
+                          followUp: item,
+                          currencySymbol: currencySymbol,
+                          customTemplate: customTemplate,
+                          bookName: bookName,
+                        );
+                      },
                       icon: const Icon(Icons.chat_bubble_outline_rounded),
                       color: const Color(0xFF25D366),
                       tooltip: 'WhatsApp Reminder',

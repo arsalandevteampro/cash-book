@@ -11,6 +11,28 @@ class FollowUpLauncher {
   static const MethodChannel _channel =
       MethodChannel('com.arsalandev.cashbook/whatsapp_launcher');
 
+  /// Standardized Professional English Templates (Defaults)
+  static const String defaultToReceiveTemplate =
+      'Hello {name},\n\nThis is a polite payment reminder from {book}: payment of {amount} is scheduled for {date}.\n\nPlease review and confirm. Thank you!';
+
+  static const String defaultToPayTemplate =
+      'Hello {name},\n\nPayment reminder from {book}: payment of {amount} is scheduled to be transferred by {date}.\n\nThank you!';
+
+  /// Replaces dynamic tokens ({name}, {amount}, {date}, {book}) with real values
+  static String formatTemplate({
+    required String template,
+    required String name,
+    required String amount,
+    required String date,
+    required String book,
+  }) {
+    return template
+        .replaceAll('{name}', name)
+        .replaceAll('{amount}', amount)
+        .replaceAll('{date}', date)
+        .replaceAll('{book}', book);
+  }
+
   /// Cleans phone number by removing non-digits and ensuring country code
   static String formatPhoneNumber(String rawPhone) {
     var cleanPhone = rawPhone.replaceAll(RegExp(r'[^0-9]'), '');
@@ -21,19 +43,36 @@ class FollowUpLauncher {
     return cleanPhone;
   }
 
-  /// Builds standardized reminder message
+  /// Builds standardized reminder message with English default or user-custom template
   static String buildReminderMessage({
     required FollowUp followUp,
     required String currencySymbol,
+    String? customTemplate,
+    String bookName = 'Cash Book',
   }) {
     final dateFormatted =
         DateFormat('dd MMM yyyy, hh:mm a').format(followUp.dueDate);
     final amountFormatted =
         '$currencySymbol ${followUp.amount.toStringAsFixed(0)}';
 
-    return followUp.type == FollowUpType.toReceive
-        ? 'Assalam-o-Alaikum ${followUp.contactName},\n\nYeh Cash Book ki taraf se polite payment reminder hai: $amountFormatted ki payment $dateFormatted ko scheduled hai.\n\nBarah-e-karam check kar lein. Shukriya!'
-        : 'Assalam-o-Alaikum ${followUp.contactName},\n\nCash Book reminder: $amountFormatted ki payment $dateFormatted tak transfer karni hai. Shukriya!';
+    final effectiveTemplate = (customTemplate != null && customTemplate.trim().isNotEmpty)
+        ? customTemplate.trim()
+        : (followUp.type == FollowUpType.toReceive
+            ? defaultToReceiveTemplate
+            : defaultToPayTemplate);
+
+    final cleanName = followUp.contactName.trim().isNotEmpty
+        ? followUp.contactName.trim()
+        : 'Customer';
+    final cleanBook = bookName.trim().isNotEmpty ? bookName.trim() : 'Cash Book';
+
+    return formatTemplate(
+      template: effectiveTemplate,
+      name: cleanName,
+      amount: amountFormatted,
+      date: dateFormatted,
+      book: cleanBook,
+    );
   }
 
   /// Opens the default Android system app chooser ("Open with...") showing only WhatsApp & WhatsApp Business
@@ -41,6 +80,8 @@ class FollowUpLauncher {
     BuildContext context, {
     required FollowUp followUp,
     required String currencySymbol,
+    String? customTemplate,
+    String bookName = 'Cash Book',
   }) async {
     final rawPhone = followUp.phoneNumber?.trim() ?? '';
     if (rawPhone.isEmpty) {
@@ -59,6 +100,8 @@ class FollowUpLauncher {
     final message = buildReminderMessage(
       followUp: followUp,
       currencySymbol: currencySymbol,
+      customTemplate: customTemplate,
+      bookName: bookName,
     );
 
     final isAndroid = !kIsWeb && Platform.isAndroid;
@@ -164,10 +207,14 @@ class FollowUpLauncher {
     BuildContext context, {
     required FollowUp followUp,
     required String currencySymbol,
+    String? customTemplate,
+    String bookName = 'Cash Book',
   }) {
     final message = buildReminderMessage(
       followUp: followUp,
       currencySymbol: currencySymbol,
+      customTemplate: customTemplate,
+      bookName: bookName,
     );
 
     Clipboard.setData(ClipboardData(text: message));

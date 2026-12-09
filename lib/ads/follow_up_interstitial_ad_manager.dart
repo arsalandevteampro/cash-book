@@ -134,7 +134,6 @@ class FollowUpInterstitialAdManager {
         debugPrint('=== [AdMob] Follow-up Interstitial Ad Dismissed ===');
         ad.dispose();
         _interstitialAd = null;
-        unawaited(preloadAd());
         finish();
       },
       onAdFailedToShowFullScreenContent: (ad, AdError error) {
@@ -142,7 +141,6 @@ class FollowUpInterstitialAdManager {
             '=== [AdMob] Follow-up Interstitial Ad Failed To Show: ${error.message} ===');
         ad.dispose();
         _interstitialAd = null;
-        unawaited(preloadAd());
         finish();
       },
     );

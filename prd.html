@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,58 +12,58 @@
 
   <style>
     :root {
+      /* Brand Emerald Theme */
       --primary: #00B570;
       --primary-dark: #006D5B;
       --primary-light: #10E594;
-      --primary-glow: rgba(0, 181, 112, 0.25);
+      --primary-glow: rgba(0, 181, 112, 0.2);
       --accent: #3B82F6;
       --expense: #EF4444;
-      --expense-glow: rgba(239, 68, 68, 0.25);
       --warning: #F59E0B;
       
       /* Dark Theme (Default) */
-      --bg-base: #070D0C;
-      --bg-surface: #0E1816;
-      --bg-surface-elevated: #152422;
-      --bg-card: rgba(18, 32, 29, 0.85);
+      --bg-base: #090E0D;
+      --bg-surface: #101917;
+      --bg-surface-elevated: #162421;
+      --bg-card: rgba(18, 30, 27, 0.85);
       --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-focus: rgba(0, 181, 112, 0.5);
+      --border-focus: rgba(0, 181, 112, 0.45);
       
       --text-main: #F3F7F6;
-      --text-muted: #94A3A1;
-      --text-dim: #647472;
+      --text-muted: #9BB0AC;
+      --text-dim: #607572;
       
-      --code-bg: #070E0D;
-      --header-bg: rgba(7, 13, 12, 0.88);
-      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+      --code-bg: #070B0A;
+      --header-bg: rgba(9, 14, 13, 0.9);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
       
       --font-display: 'Outfit', sans-serif;
       --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
       
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 16px;
-      --radius-xl: 22px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
       --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     [data-theme="light"] {
-      --bg-base: #F4F8F7;
+      --bg-base: #F5F9F8;
       --bg-surface: #FFFFFF;
       --bg-surface-elevated: #F9FCFB;
       --bg-card: #FFFFFF;
-      --border-subtle: #E2EAE8;
+      --border-subtle: #E2EAE7;
       --border-focus: rgba(0, 109, 91, 0.4);
       
-      --text-main: #0B2320;
-      --text-muted: #4B6360;
-      --text-dim: #7C9491;
+      --text-main: #0B211E;
+      --text-muted: #48615E;
+      --text-dim: #7B9491;
       
-      --code-bg: #EAF0EE;
-      --header-bg: rgba(244, 248, 247, 0.92);
-      --shadow-card: 0 8px 24px -6px rgba(0, 60, 50, 0.08);
-      --primary-glow: rgba(0, 181, 112, 0.15);
+      --code-bg: #EBF2F0;
+      --header-bg: rgba(245, 249, 248, 0.94);
+      --shadow-card: 0 8px 24px -6px rgba(0, 60, 50, 0.07);
+      --primary-glow: rgba(0, 181, 112, 0.12);
     }
 
     * {
@@ -84,8 +84,8 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       background-image: 
-        radial-gradient(circle at 15% 10%, rgba(0, 181, 112, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 85% 60%, rgba(0, 109, 91, 0.07) 0%, transparent 40%);
+        radial-gradient(circle at 10% 5%, rgba(0, 181, 112, 0.07) 0%, transparent 35%),
+        radial-gradient(circle at 90% 45%, rgba(0, 109, 91, 0.06) 0%, transparent 40%);
       background-attachment: fixed;
     }
 
@@ -95,35 +95,35 @@
       top: 0;
       z-index: 100;
       background: var(--header-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 0.85rem 1.75rem;
+      padding: 0.85rem 2rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 1.25rem;
     }
 
     .brand-block {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.9rem;
     }
 
     .logo-badge {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm);
       display: flex;
       align-items: center;
       justify-content: center;
       color: white;
       font-weight: 800;
       font-family: var(--font-display);
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       box-shadow: 0 4px 14px var(--primary-glow);
     }
 
@@ -134,7 +134,7 @@
       color: var(--text-main);
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.6rem;
     }
 
     .version-tag {
@@ -142,10 +142,11 @@
       font-size: 0.72rem;
       background: var(--primary-glow);
       color: var(--primary);
-      border: 1px solid rgba(0, 181, 112, 0.3);
-      padding: 2px 7px;
+      border: 1px solid rgba(0, 181, 112, 0.35);
+      padding: 2px 8px;
       border-radius: 20px;
       font-weight: 600;
+      letter-spacing: 0.02em;
     }
 
     /* Progress Bar Header */
@@ -157,12 +158,12 @@
       border: 1px solid var(--border-subtle);
       padding: 6px 14px;
       border-radius: 30px;
-      min-width: 280px;
+      min-width: 290px;
     }
 
     .progress-bar-outer {
       flex: 1;
-      height: 8px;
+      height: 7px;
       background: rgba(255, 255, 255, 0.08);
       border-radius: 10px;
       overflow: hidden;
@@ -183,7 +184,7 @@
 
     .progress-text {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--primary);
       white-space: nowrap;
@@ -239,23 +240,24 @@
     }
 
     .btn-icon {
-      padding: 0.48rem 0.6rem;
+      padding: 0.48rem 0.65rem;
     }
 
     /* Layout Wrapper */
     .layout-container {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 1.5rem;
+      padding: 2rem;
       display: grid;
-      grid-template-columns: 290px 1fr;
-      gap: 2rem;
+      grid-template-columns: 280px 1fr;
+      gap: 2.25rem;
       align-items: start;
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 1040px) {
       .layout-container {
         grid-template-columns: 1fr;
+        padding: 1.25rem;
       }
       aside.sidebar {
         display: none;
@@ -265,13 +267,13 @@
     /* Sidebar / Navigation */
     aside.sidebar {
       position: sticky;
-      top: 5rem;
-      max-height: calc(100vh - 6rem);
+      top: 5.5rem;
+      max-height: calc(100vh - 7rem);
       overflow-y: auto;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 1.25rem 1rem;
+      padding: 1.25rem 0.9rem;
       box-shadow: var(--shadow-card);
     }
 
@@ -284,12 +286,12 @@
     }
 
     .sidebar-section-title {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-dim);
-      margin: 1rem 0 0.4rem 0.5rem;
+      margin: 1.15rem 0 0.45rem 0.5rem;
     }
 
     .sidebar-section-title:first-child {
@@ -307,128 +309,45 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.45rem 0.75rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 500;
-      border-radius: var(--radius-sm);
       transition: var(--transition);
     }
 
     .sidebar-nav-item a:hover {
       background: var(--bg-surface-elevated);
-      color: var(--text-main);
-      transform: translateX(3px);
-    }
-
-    .sidebar-nav-item a.active {
-      background: var(--primary-glow);
       color: var(--primary);
-      font-weight: 600;
     }
 
     .count-chip {
-      font-size: 0.68rem;
       font-family: var(--font-mono);
-      background: rgba(255, 255, 255, 0.06);
+      font-size: 0.7rem;
+      background: rgba(255, 255, 255, 0.05);
       padding: 1px 6px;
-      border-radius: 12px;
+      border-radius: 10px;
       color: var(--text-dim);
-    }
-
-    /* Filter & Controls Toolbar */
-    .controls-toolbar {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 0.85rem 1.25rem;
-      margin-bottom: 1.75rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      box-shadow: var(--shadow-card);
-    }
-
-    .search-box {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--bg-base);
-      border: 1px solid var(--border-subtle);
-      padding: 0.4rem 0.85rem;
-      border-radius: var(--radius-sm);
-      flex: 1;
-      min-width: 220px;
-      max-width: 380px;
-    }
-
-    .search-box input {
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text-main);
-      font-family: var(--font-body);
-      font-size: 0.85rem;
-      width: 100%;
-    }
-
-    .filter-tabs {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--bg-base);
-      padding: 3px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .filter-tab {
-      padding: 0.32rem 0.75rem;
-      font-size: 0.78rem;
       font-weight: 600;
-      border-radius: 4px;
-      cursor: pointer;
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      transition: var(--transition);
     }
 
-    .filter-tab.active {
-      background: var(--primary-dark);
-      color: #FFFFFF;
-    }
-
-    /* Main Content Styling */
+    /* Main Content Area */
     main.content-area {
       min-width: 0;
     }
 
     /* Hero Banner */
     .hero-banner {
-      background: linear-gradient(135deg, rgba(0, 109, 91, 0.4) 0%, rgba(14, 24, 22, 0.8) 100%);
-      border: 1px solid var(--border-focus);
+      background: linear-gradient(135deg, rgba(0, 109, 91, 0.22), rgba(0, 181, 112, 0.06));
+      border: 1px solid rgba(0, 181, 112, 0.25);
       border-radius: var(--radius-xl);
-      padding: 2.25rem 2rem;
+      padding: 2.25rem;
       margin-bottom: 2rem;
+      box-shadow: var(--shadow-card);
       position: relative;
       overflow: hidden;
-      box-shadow: 0 15px 35px -10px rgba(0, 109, 91, 0.3);
-    }
-
-    .hero-banner::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      right: -20%;
-      width: 350px;
-      height: 350px;
-      background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
     }
 
     .hero-tag {
@@ -436,78 +355,148 @@
       align-items: center;
       gap: 0.4rem;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      background: rgba(0, 181, 112, 0.2);
+      font-size: 0.72rem;
+      font-weight: 700;
       color: var(--primary-light);
-      border: 1px solid rgba(0, 181, 112, 0.4);
+      background: rgba(0, 181, 112, 0.15);
       padding: 3px 10px;
       border-radius: 20px;
-      margin-bottom: 0.85rem;
+      margin-bottom: 1rem;
+      letter-spacing: 0.04em;
     }
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: 2.1rem;
+      font-size: 2.15rem;
       font-weight: 800;
-      color: #FFFFFF;
       letter-spacing: -0.02em;
-      margin-bottom: 0.6rem;
-      line-height: 1.2;
+      line-height: 1.25;
+      color: var(--text-main);
+      margin-bottom: 0.85rem;
     }
 
     .hero-desc {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--text-muted);
-      max-width: 760px;
-      margin-bottom: 1.4rem;
-      line-height: 1.55;
+      line-height: 1.65;
+      max-width: 820px;
+      margin-bottom: 1.75rem;
     }
 
     .hero-meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 0.85rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding-top: 1.15rem;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.25rem;
     }
 
     .hero-meta-item {
       display: flex;
       flex-direction: column;
+      gap: 3px;
     }
 
     .hero-meta-label {
       font-size: 0.72rem;
-      color: var(--text-dim);
-      text-transform: uppercase;
       font-weight: 600;
+      text-transform: uppercase;
       letter-spacing: 0.05em;
+      color: var(--text-dim);
     }
 
     .hero-meta-value {
-      font-size: 0.92rem;
-      font-weight: 600;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
       color: var(--text-main);
-      font-family: var(--font-mono);
-      margin-top: 2px;
+    }
+
+    /* Controls Toolbar */
+    .controls-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      color: var(--text-dim);
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.85rem 0.45rem 2.2rem;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-tab:hover {
+      background: var(--bg-surface-elevated);
+      color: var(--text-main);
+    }
+
+    .filter-tab.active {
+      background: var(--primary-glow);
+      color: var(--primary);
+      border-color: rgba(0, 181, 112, 0.4);
     }
 
     /* Section Cards */
     .section-card {
-      background: var(--bg-card);
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 1.75rem;
-      margin-bottom: 1.75rem;
+      padding: 1.85rem;
+      margin-bottom: 2rem;
       box-shadow: var(--shadow-card);
-      backdrop-filter: blur(10px);
-      transition: border-color 0.2s ease;
       position: relative;
-    }
-
-    .section-card:hover {
-      border-color: rgba(0, 181, 112, 0.3);
     }
 
     .section-header {
@@ -518,7 +507,7 @@
       gap: 0.85rem;
       margin-bottom: 1.25rem;
       border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 0.85rem;
+      padding-bottom: 0.95rem;
     }
 
     .section-title-wrap {
@@ -528,47 +517,155 @@
     }
 
     .section-icon {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       background: var(--primary-glow);
       color: var(--primary);
       border-radius: var(--radius-sm);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      font-size: 1.05rem;
     }
 
     .section-title {
       font-family: var(--font-display);
-      font-size: 1.28rem;
+      font-size: 1.3rem;
       font-weight: 700;
       letter-spacing: -0.01em;
       color: var(--text-main);
     }
 
-    .section-actions {
+    /* Module Description */
+    .module-overview-text {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Architecture Spotlight / Upgrade Card */
+    .upgrade-card {
+      background: linear-gradient(135deg, rgba(0, 109, 91, 0.12), rgba(0, 181, 112, 0.04));
+      border: 1px solid rgba(0, 181, 112, 0.28);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      margin: 1.35rem 0;
+    }
+
+    .upgrade-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .upgrade-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-light);
       display: flex;
       align-items: center;
       gap: 0.5rem;
     }
 
-    /* Checkbox Items & Lists */
+    .upgrade-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.15rem;
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .diff-pane {
+      border-radius: var(--radius-sm);
+      padding: 1.1rem;
+      font-size: 0.84rem;
+    }
+
+    .diff-pane.legacy {
+      background: rgba(239, 68, 68, 0.05);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+
+    .diff-pane.v2 {
+      background: rgba(0, 181, 112, 0.06);
+      border: 1px solid rgba(0, 181, 112, 0.3);
+    }
+
+    .diff-pane-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .diff-pane.legacy .diff-pane-title {
+      color: #F87171;
+    }
+
+    .diff-pane.v2 .diff-pane-title {
+      color: var(--primary-light);
+    }
+
+    .diff-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .diff-list li {
+      position: relative;
+      padding-left: 1.1rem;
+    }
+
+    .diff-pane.legacy .diff-list li::before {
+      content: '✕';
+      position: absolute;
+      left: 0;
+      color: #EF4444;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .diff-pane.v2 .diff-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #10B981;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    /* Checklist Groups & Items */
     .checklist-group {
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
-      margin: 1rem 0;
+      gap: 0.75rem;
+      margin: 1.25rem 0;
     }
 
     .check-item {
       display: flex;
       align-items: flex-start;
-      gap: 0.85rem;
+      gap: 0.95rem;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 0.85rem 1rem;
+      padding: 0.95rem 1.15rem;
       transition: var(--transition);
       cursor: pointer;
       position: relative;
@@ -579,26 +676,16 @@
       border-color: var(--border-focus);
     }
 
+    /* Clean Completed State (NO strike-through!) */
     .check-item.completed {
-      background: rgba(0, 181, 112, 0.04);
-      border-color: rgba(0, 181, 112, 0.25);
+      background: rgba(0, 181, 112, 0.03);
+      border-color: rgba(0, 181, 112, 0.28);
     }
 
     .check-item.completed .item-title {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
-
-    .check-item.completed .check-box-custom {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #070D0C;
-    }
-
-    .check-item.completed .check-box-custom::after {
-      content: '✓';
-      font-size: 0.85rem;
-      font-weight: 900;
+      /* Legible, clear title with no strike-through! */
+      color: var(--text-main);
+      font-weight: 600;
     }
 
     .check-box-custom {
@@ -619,6 +706,18 @@
       border-color: var(--primary);
     }
 
+    .check-item.completed .check-box-custom {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #070D0C;
+    }
+
+    .check-item.completed .check-box-custom::after {
+      content: '✓';
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+
     .item-content {
       flex: 1;
       min-width: 0;
@@ -629,110 +728,104 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.25rem;
+      gap: 0.6rem;
+      margin-bottom: 0.3rem;
     }
 
     .item-title {
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text-main);
-      transition: var(--transition);
     }
 
     .item-tags {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
     }
 
     .tag {
       font-size: 0.68rem;
       font-family: var(--font-mono);
       font-weight: 600;
-      padding: 1px 7px;
+      padding: 2px 7px;
       border-radius: 12px;
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
 
     .tag-p0 {
-      background: rgba(239, 68, 68, 0.15);
+      background: rgba(239, 68, 68, 0.14);
       color: #F87171;
-      border: 1px solid rgba(239, 68, 68, 0.3);
+      border: 1px solid rgba(239, 68, 68, 0.28);
     }
 
     .tag-p1 {
-      background: rgba(245, 158, 11, 0.15);
+      background: rgba(245, 158, 11, 0.14);
       color: #FBBF24;
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      border: 1px solid rgba(245, 158, 11, 0.28);
     }
 
     .tag-p2 {
-      background: rgba(59, 130, 246, 0.15);
+      background: rgba(59, 130, 246, 0.14);
       color: #60A5FA;
-      border: 1px solid rgba(59, 130, 246, 0.3);
+      border: 1px solid rgba(59, 130, 246, 0.28);
     }
 
     .tag-status-done {
-      background: rgba(0, 181, 112, 0.15);
+      background: rgba(0, 181, 112, 0.14);
       color: var(--primary-light);
-      border: 1px solid rgba(0, 181, 112, 0.3);
+      border: 1px solid rgba(0, 181, 112, 0.32);
+    }
+
+    .tag-status-planned {
+      background: rgba(148, 163, 184, 0.14);
+      color: #CBD5E1;
+      border: 1px solid rgba(148, 163, 184, 0.28);
     }
 
     .item-desc {
       font-size: 0.85rem;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    .item-spec-list {
-      margin-top: 0.45rem;
-      padding-left: 1.2rem;
-      font-size: 0.82rem;
-      color: var(--text-dim);
-    }
-
-    .item-spec-list li {
-      margin-bottom: 2px;
-    }
-
-    /* Grids & Cards inside Sections */
+    /* Grids & Cards */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1rem;
-      margin: 1rem 0;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.15rem;
+      margin: 1.15rem 0;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin: 1rem 0;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.15rem;
+      margin: 1.15rem 0;
     }
 
     .mini-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 1.15rem;
+      padding: 1.25rem;
     }
 
     .mini-card-title {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text-main);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.45rem;
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
     }
 
     .mini-card-body {
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     /* Tables */
@@ -747,14 +840,14 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       text-align: left;
     }
 
     th {
       background: var(--bg-surface-elevated);
       color: var(--text-main);
-      padding: 0.75rem 1rem;
+      padding: 0.85rem 1.15rem;
       font-weight: 600;
       font-family: var(--font-display);
       border-bottom: 1px solid var(--border-subtle);
@@ -764,7 +857,7 @@
     }
 
     td {
-      padding: 0.75rem 1rem;
+      padding: 0.85rem 1.15rem;
       border-bottom: 1px solid var(--border-subtle);
       color: var(--text-muted);
     }
@@ -784,19 +877,7 @@
       color: var(--primary);
       padding: 2px 6px;
       border-radius: 4px;
-      font-size: 0.8em;
-    }
-
-    pre {
-      background: var(--code-bg);
-      border: 1px solid var(--border-subtle);
-      padding: 1rem;
-      border-radius: var(--radius-md);
-      overflow-x: auto;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--text-main);
-      margin: 1rem 0;
+      font-size: 0.82em;
     }
 
     /* Toast Notification */
@@ -819,7 +900,7 @@
       border-radius: var(--radius-md);
       font-size: 0.86rem;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
       display: flex;
       align-items: center;
       gap: 0.6rem;
@@ -864,14 +945,14 @@
       <div>
         <div class="brand-title">
           Cash Book PRD
-          <span class="version-tag">v1.1.0+21</span>
+          <span class="version-tag">v1.1.2+23</span>
         </div>
       </div>
     </div>
 
     <!-- Progress Indicator -->
     <div class="progress-wrapper">
-      <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-dim);">Checklist:</span>
+      <span style="font-size: 0.78rem; font-weight: 600; color: var(--text-dim);">Progress:</span>
       <div class="progress-bar-outer">
         <div class="progress-bar-inner" id="globalProgressBar"></div>
       </div>
@@ -882,7 +963,7 @@
     <div class="header-actions">
       <button class="btn btn-primary" id="btnCopyAll" title="Copy PRD in Markdown Format">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-        Copy Full PRD (Markdown)
+        Copy Full PRD
       </button>
 
       <button class="btn btn-secondary" id="btnCopyChecklist" title="Copy Checklist State">
@@ -905,28 +986,28 @@
     
     <!-- Sidebar Navigation -->
     <aside class="sidebar">
-      <div class="sidebar-section-title">Navigation</div>
+      <div class="sidebar-section-title">Foundations</div>
       <ul class="sidebar-nav-list">
         <li class="sidebar-nav-item"><a href="#overview">Overview & Vision <span class="count-chip">Summary</span></a></li>
-        <li class="sidebar-nav-item"><a href="#personas">User Personas & Needs <span class="count-chip">3 Personas</span></a></li>
+        <li class="sidebar-nav-item"><a href="#personas">User Personas <span class="count-chip">3 Personas</span></a></li>
         <li class="sidebar-nav-item"><a href="#tech-stack">Tech Architecture <span class="count-chip">Stack</span></a></li>
-        <li class="sidebar-nav-item"><a href="#data-models">Data Schema & Storage <span class="count-chip">Hive</span></a></li>
+        <li class="sidebar-nav-item"><a href="#data-models">Hive Data Schema <span class="count-chip">Entities</span></a></li>
       </ul>
 
-      <div class="sidebar-section-title">Product Modules & Checklist</div>
+      <div class="sidebar-section-title">Core Modules</div>
       <ul class="sidebar-nav-list">
-        <li class="sidebar-nav-item"><a href="#module-books">1. Multi-Book Ledger <span class="count-chip" id="chip-books">0/4</span></a></li>
-        <li class="sidebar-nav-item"><a href="#module-transactions">2. Income & Expense <span class="count-chip" id="chip-transactions">0/6</span></a></li>
-        <li class="sidebar-nav-item"><a href="#module-followups">3. Debt & Follow-ups <span class="count-chip" id="chip-followups">0/6</span></a></li>
-        <li class="sidebar-nav-item"><a href="#module-goals">4. Financial Goals <span class="count-chip" id="chip-goals">0/4</span></a></li>
-        <li class="sidebar-nav-item"><a href="#module-analysis">5. Analytics & Charts <span class="count-chip" id="chip-analysis">0/5</span></a></li>
-        <li class="sidebar-nav-item"><a href="#module-reports">6. PDF/CSV Exports <span class="count-chip" id="chip-reports">0/4</span></a></li>
-        <li class="sidebar-nav-item"><a href="#module-security">7. Security & App Lock <span class="count-chip" id="chip-security">0/4</span></a></li>
-        <li class="sidebar-nav-item"><a href="#module-backup">8. Google Drive Backup <span class="count-chip" id="chip-backup">0/5</span></a></li>
-        <li class="sidebar-nav-item"><a href="#module-notifications">9. Notification Engine <span class="count-chip" id="chip-notifications">0/4</span></a></li>
-        <li class="sidebar-nav-item"><a href="#module-ads">10. Ads & Monetization <span class="count-chip" id="chip-ads">0/9</span></a></li>
-        <li class="sidebar-nav-item"><a href="#module-testing-gate">11. Testing Gate & Testers <span class="count-chip" id="chip-testing-gate">0/3</span></a></li>
-        <li class="sidebar-nav-item"><a href="#module-ui-ux">12. Material 3 & More Apps <span class="count-chip" id="chip-ui-ux">0/6</span></a></li>
+        <li class="sidebar-nav-item"><a href="#module-books">Module 1: Multi-Book Ledger <span class="count-chip" id="chip-books">0/4</span></a></li>
+        <li class="sidebar-nav-item"><a href="#module-transactions">Module 2: Transaction Ledger <span class="count-chip" id="chip-transactions">0/9</span></a></li>
+        <li class="sidebar-nav-item"><a href="#module-followups">Module 3: Debt & Follow-ups <span class="count-chip" id="chip-followups">9/9</span></a></li>
+        <li class="sidebar-nav-item"><a href="#module-goals">Module 4: Financial Goals <span class="count-chip" id="chip-goals">0/4</span></a></li>
+        <li class="sidebar-nav-item"><a href="#module-analysis">Module 5: Analytics & Charts <span class="count-chip" id="chip-analysis">0/5</span></a></li>
+        <li class="sidebar-nav-item"><a href="#module-reports">Module 6: PDF/CSV Exports <span class="count-chip" id="chip-reports">0/4</span></a></li>
+        <li class="sidebar-nav-item"><a href="#module-security">Module 7: Security & App Lock <span class="count-chip" id="chip-security">0/4</span></a></li>
+        <li class="sidebar-nav-item"><a href="#module-backup">Module 8: Cloud Backup & Sync <span class="count-chip" id="chip-backup">0/5</span></a></li>
+        <li class="sidebar-nav-item"><a href="#module-notifications">Module 9: Notification Engine <span class="count-chip" id="chip-notifications">0/4</span></a></li>
+        <li class="sidebar-nav-item"><a href="#module-ads">Module 10: Ads & Monetization <span class="count-chip" id="chip-ads">11/12</span></a></li>
+        <li class="sidebar-nav-item"><a href="#module-testing-gate">Module 11: Testing Gate & Hub <span class="count-chip" id="chip-testing-gate">0/6</span></a></li>
+        <li class="sidebar-nav-item"><a href="#module-ui-ux">Module 12: Material 3 & Splash <span class="count-chip" id="chip-ui-ux">0/7</span></a></li>
       </ul>
 
       <div class="sidebar-section-title">Delivery & Release</div>
@@ -941,10 +1022,10 @@
       
       <!-- Hero Banner -->
       <section class="hero-banner" id="overview">
-        <div class="hero-tag">PRODUCT REQUIREMENT DOCUMENT • FLUTTER 3.8+</div>
+        <div class="hero-tag">PRODUCT REQUIREMENT DOCUMENT • FLUTTER 3.29+</div>
         <h1 class="hero-title">Cash Book: Smart Daily Khata & Financial Ledger</h1>
         <p class="hero-desc">
-          An offline-first, lightning-fast personal and small business bookkeeping application built with Flutter. 
+          An offline-first, high-performance personal and small business bookkeeping application built with Flutter. 
           Empowers shopkeepers, freelancers, and individuals to manage cash flows, track customer debts (udhaar) with instant WhatsApp reminders, 
           set monthly savings targets, and securely sync encrypted backups to Google Drive.
         </p>
@@ -952,7 +1033,7 @@
         <div class="hero-meta-grid">
           <div class="hero-meta-item">
             <span class="hero-meta-label">Current Version</span>
-            <span class="hero-meta-value">1.1.0 (Build 21)</span>
+            <span class="hero-meta-value">v1.1.2 (Build 23)</span>
           </div>
           <div class="hero-meta-item">
             <span class="hero-meta-label">Architecture</span>
@@ -960,11 +1041,11 @@
           </div>
           <div class="hero-meta-item">
             <span class="hero-meta-label">Primary Target</span>
-            <span class="hero-meta-value">Android (Google Play Ready)</span>
+            <span class="hero-meta-value">Android (Google Play Production)</span>
           </div>
           <div class="hero-meta-item">
-            <span class="hero-meta-label">Design Language</span>
-            <span class="hero-meta-value">Material 3 / Teal Green</span>
+            <span class="hero-meta-label">Design System</span>
+            <span class="hero-meta-value">Material 3 / Emerald Teal</span>
           </div>
         </div>
       </section>
@@ -972,14 +1053,14 @@
       <!-- Controls Toolbar (Search & Filter) -->
       <div class="controls-toolbar">
         <div class="search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-dim);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           <input type="text" id="searchInput" placeholder="Search requirements, modules, or tags...">
         </div>
 
         <div class="filter-tabs">
           <button class="filter-tab active" data-filter="all">All Items</button>
-          <button class="filter-tab" data-filter="pending">Pending</button>
           <button class="filter-tab" data-filter="completed">Completed</button>
+          <button class="filter-tab" data-filter="pending">Pending</button>
           <button class="filter-tab" data-filter="p0">P0 Must-Have</button>
         </div>
       </div>
@@ -1008,7 +1089,7 @@
             <div class="mini-card-title">💡 The Cash Book Solution</div>
             <div class="mini-card-body">
               A 100% offline-ready, high-performance ledger application with zero subscription barriers. It integrates instant debt follow-ups via WhatsApp/SMS, 
-              biometric pattern privacy, multi-book isolation (Home vs. Shop), and AES-256 encrypted Google Drive cloud backups.
+              biometric PIN and pattern privacy, multi-book isolation (Home vs. Shop), and AES-256 encrypted Google Drive cloud backups.
             </div>
           </div>
         </div>
@@ -1073,32 +1154,27 @@
               <tr>
                 <td><strong>Framework</strong></td>
                 <td><code>Flutter 3.29+ / Dart 3.8+</code></td>
-                <td>Cross-platform engine configured with Material 3 design and transparent status bars.</td>
+                <td>Cross-platform engine configured with Material 3 design, Android 12+ splash integration, and edge-to-edge transparent navigation.</td>
               </tr>
               <tr>
                 <td><strong>State Management</strong></td>
                 <td><code>Provider 6.1.5 + Flutter Riverpod 2.6.1</code></td>
-                <td>Provider for core legacy state (Transactions, Settings, Goals); Riverpod for feature modules (AppConfig, TestingGate).</td>
+                <td>Decoupled local draft states for zero-lag modals and app-wide reactive state management.</td>
               </tr>
               <tr>
                 <td><strong>Local Storage</strong></td>
                 <td><code>Hive 2.2.3 + hive_flutter 1.1.0</code></td>
-                <td>Sub-millisecond NoSQL binary key-value box database. Type adapters for Transaction, Goals, and FollowUps.</td>
+                <td>Sub-millisecond embedded NoSQL box storage with fast binary serialization for transactions, sub-books, and settings.</td>
               </tr>
               <tr>
-                <td><strong>Data Security</strong></td>
-                <td><code>encrypt 5.0.3 (AES-256) + local_auth 3.0.2</code></td>
-                <td>Client-side encryption before Google Drive upload; biometric & custom canvas pattern lock in memory.</td>
-              </tr>
-              <tr>
-                <td><strong>Cloud Services</strong></td>
-                <td><code>Firebase Core, Cloud Firestore, FCM</code></td>
-                <td>Closed-testing access gate verification, tester registration, and remote push notifications.</td>
+                <td><strong>Security & Auth</strong></td>
+                <td><code>local_auth 2.3.0 + custom AppLock</code></td>
+                <td>Hardware biometric authentication (fingerprint/face), 4-digit PIN lock, and optional Recent Apps Privacy Veil.</td>
               </tr>
               <tr>
                 <td><strong>Cloud Backup</strong></td>
-                <td><code>google_sign_in 6.3.0 + googleapis 17.0.0</code></td>
-                <td>Direct secure backup and restore into the user's private Google Drive AppData folder.</td>
+                <td><code>google_sign_in + googleapis</code></td>
+                <td>Direct secure backup and restore into the user's private Google Drive AppData folder with version history safeguards.</td>
               </tr>
               <tr>
                 <td><strong>Data Visualization</strong></td>
@@ -1108,7 +1184,7 @@
               <tr>
                 <td><strong>Ad Monetization</strong></td>
                 <td><code>google_mobile_ads 9.1.0 + Meta Mediation 1.7.0</code></td>
-                <td>Adaptive banner ads and preloaded interstitial ads with frequency capping.</td>
+                <td>Adaptive banner ads, preloaded interstitial ads, and frequency capping.</td>
               </tr>
             </tbody>
           </table>
@@ -1137,8 +1213,7 @@
               <code>date: DateTime</code><br>
               <code>type: TransactionType (income/expense)</code><br>
               <code>paymentMethod: PaymentMethod</code><br>
-              <code>category: String (Bills, Fuel, Food...)</code><br>
-              <code>customPaymentMethod: String?</code><br>
+              <code>category: String</code><br>
               <code>updatedAt: int? (epoch ms)</code>
             </div>
           </div>
@@ -1153,8 +1228,7 @@
               <code>amount: double</code><br>
               <code>dueDate: DateTime</code><br>
               <code>type: FollowUpType (toReceive / toPay)</code><br>
-              <code>isCompleted: bool</code><br>
-              <code>linkedTransactionId: String?</code>
+              <code>isCompleted: bool</code>
             </div>
           </div>
 
@@ -1165,29 +1239,33 @@
               <code>monthlyExpenseLimit: double</code><br>
               <code>savingsTarget: double</code><br>
               <code>lastUpdated: DateTime</code><br>
-              <em style="font-size:0.75rem; color: var(--text-dim);">Provides automatic alerts when expense limit exceeds threshold.</em>
+              <em style="font-size:0.75rem; color: var(--text-dim);">Automated budget calculation and threshold warnings.</em>
             </div>
           </div>
         </div>
       </section>
+
+      <!-- ========================================== -->
+      <!-- CORE PRODUCT MODULES (1 TO 12)             -->
+      <!-- ========================================== -->
 
       <!-- Module 1: Multi-Book Ledger -->
       <section class="section-card" id="module-books" data-module="books">
         <div class="section-header">
           <div class="section-title-wrap">
             <div class="section-icon">📚</div>
-            <h2 class="section-title">5.1 Multi-Book Management (Multiple Ledgers)</h2>
+            <h2 class="section-title">Module 1: Multi-Book Ledger Management</h2>
           </div>
           <div class="section-actions">
             <button class="btn btn-secondary btn-copy-section" data-section="module-books">Copy Section</button>
           </div>
         </div>
-        <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom: 0.75rem;">
-          Allows users to maintain distinct accounting books (e.g. "Personal", "Mart Store", "Rental Flat") with independent transaction databases.
+        <p class="module-overview-text">
+          Allows users to maintain distinct accounting books (e.g. "Personal", "Shop", "Rental Property") with completely independent transaction databases and balances.
         </p>
 
         <div class="checklist-group">
-          <div class="check-item" data-id="book-1" data-priority="p0">
+          <div class="check-item completed" data-id="book-1" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
@@ -1197,11 +1275,11 @@
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Prefix transaction boxes with book ID (<code>transactions_{bookId}</code>) so records never collide.</div>
+              <div class="item-desc">Prefix transaction boxes with book ID (<code>transactions_{bookId}</code>) so financial records never collide across books.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="book-2" data-priority="p0">
+          <div class="check-item completed" data-id="book-2" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
@@ -1215,7 +1293,7 @@
             </div>
           </div>
 
-          <div class="check-item" data-id="book-3" data-priority="p0">
+          <div class="check-item completed" data-id="book-3" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
@@ -1229,7 +1307,7 @@
             </div>
           </div>
 
-          <div class="check-item" data-id="book-4" data-priority="p1">
+          <div class="check-item completed" data-id="book-4" data-priority="p1">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
@@ -1250,71 +1328,109 @@
         <div class="section-header">
           <div class="section-title-wrap">
             <div class="section-icon">💸</div>
-            <h2 class="section-title">5.2 Income & Expense Transaction Ledger</h2>
+            <h2 class="section-title">Module 2: Income & Expense Transaction Ledger</h2>
           </div>
           <div class="section-actions">
             <button class="btn btn-secondary btn-copy-section" data-section="module-transactions">Copy Section</button>
           </div>
         </div>
+        <p class="module-overview-text">
+          High-performance transaction logger supporting exact timestamp recording, smart auto-suggestions, and an optimized zero-lag filtering bottom sheet.
+        </p>
+
+        <!-- Feature Spotlight: High-Performance Filter V2 -->
+        <div class="upgrade-card">
+          <div class="upgrade-header">
+            <div class="upgrade-title">
+              <span>⚡</span> Architecture Spotlight: High-Performance Filter Bottom Sheet (V2)
+            </div>
+            <span class="tag tag-status-done">V2 Shipped</span>
+          </div>
+          <p class="upgrade-desc">
+            Decoupled filter bottom sheet state from <code>_HomeScreenState</code> so chips mutate local draft variables with zero background recalculations until confirmed, featuring a sticky bottom action bar with live match counter preview.
+          </p>
+
+          <div class="diff-grid">
+            <div class="diff-pane legacy">
+              <div class="diff-pane-title">❌ Previous v1 Limitations</div>
+              <ul class="diff-list">
+                <li>Every chip tap called parent <code>setState()</code>, recalculating 500+ items in background</li>
+                <li>Modal dismissed without confirmation applied unverified filter selections</li>
+                <li>Apply button was pushed off-screen by large category chip collections</li>
+                <li>Zero feedback on whether filters matched any transactions until closed</li>
+              </ul>
+            </div>
+
+            <div class="diff-pane v2">
+              <div class="diff-pane-title">✨ v2 Production Architecture</div>
+              <ul class="diff-list">
+                <li>Zero-lag local draft state isolates chip interactions from main ledger</li>
+                <li>Sticky pinned bottom bar with live match counter (e.g. "Apply Filters (18 matches)")</li>
+                <li>Modern Material 3 segmented type toggle (All | 🟢 Income | 🔴 Expense)</li>
+                <li>Iconized payment chips (Cash 💵, Card 💳, Bank 🏦, UPI 📱) &amp; quick Reset</li>
+              </ul>
+            </div>
+          </div>
+        </div>
 
         <div class="checklist-group">
-          <div class="check-item" data-id="tx-1" data-priority="p0">
+          <div class="check-item completed" data-id="tx-1" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Real-Time Running Balance Card</span>
+                <span class="item-title">Fast Add Entry Form (Cash In / Cash Out)</span>
                 <div class="item-tags">
                   <span class="tag tag-p0">P0</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Live calculation displaying Net Balance (Green for positive, Red for deficit), Total Cash In, and Total Cash Out.</div>
+              <div class="item-desc">Modal bottom sheet with number keypad focus, smart title auto-suggestions, category chips, and payment method selector.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="tx-2" data-priority="p0">
+          <div class="check-item completed" data-id="tx-2" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Add / Edit Transaction Modal</span>
+                <span class="item-title">Transaction Time Picker</span>
                 <div class="item-tags">
                   <span class="tag tag-p0">P0</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Fast entry form supporting amount, title, date picker (defaults to today), category selector, and payment method chips.</div>
+              <div class="item-desc">Allows recording the exact time of transaction alongside the date, storing clean unified timestamps.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="tx-3" data-priority="p0">
+          <div class="check-item completed" data-id="tx-3" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Payment Method Classification</span>
+                <span class="item-title">Chronological Ledger Feed with Running Balance</span>
                 <div class="item-tags">
                   <span class="tag tag-p0">P0</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Supports Cash, Online, Card, Bank Transfer, UPI, and Custom Payment text with individual icons.</div>
+              <div class="item-desc">Date-grouped list displaying daily inflow/outflow subtotals and progressive net balance per entry.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="tx-4" data-priority="p1">
+          <div class="check-item completed" data-id="tx-4" data-priority="p1">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">19+ Default Categories with Extensibility</span>
+                <span class="item-title">Show/Hide Balance Privacy Toggle</span>
                 <div class="item-tags">
                   <span class="tag tag-p1">P1</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Preloaded categories: Bills, Food, Fuel, Salary, Rent, Health, Pharmacy, Transport, Groceries, Shopping, etc.</div>
+              <div class="item-desc">Eye icon toggle in header hero card to mask total net balance with asterisks for public privacy.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="tx-5" data-priority="p0">
+          <div class="check-item completed" data-id="tx-5" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
@@ -1324,7 +1440,7 @@
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Filter transactions by date range (This Month, Last Month, Custom Date Range), Type (In/Out), and live keyword search.</div>
+              <div class="item-desc">Filter transactions by date range, category, payment method, type (In/Out), and live keyword search.</div>
             </div>
           </div>
 
@@ -1342,52 +1458,6 @@
             </div>
           </div>
 
-          <!-- Feature Optimization: High-Performance Filter Bottom Sheet (V2) -->
-          <div style="background: rgba(0, 109, 91, 0.07); border: 1px solid rgba(0, 181, 112, 0.35); border-radius: var(--radius-md); padding: 1.25rem; margin: 1.5rem 0 1rem 0;">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
-              <h3 style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--primary-light); display: flex; align-items: center; gap: 0.5rem; margin: 0;">
-                <span>🔄</span> Feature Optimization: High-Performance Filter Bottom Sheet (V2)
-              </h3>
-              <span class="tag tag-p0">P0 Performance & UX</span>
-            </div>
-            
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 1rem;">
-              <strong>Problem Diagnosis:</strong> Profiling revealed that tapping any filter chip inside <code>_showFilterBottomSheet</code> directly invoked <code>_HomeScreenState.setState()</code>, forcing the entire ledger list (500+ transactions), running balance math, and chart aggregates to recompute in the background on every tap, causing frame drops. In addition, large category collections pushed the 'Apply Filters' button off-screen, changes mutated state without confirmation, and users lacked match visibility.
-            </p>
-
-            <!-- Before vs After Comparison Grid -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
-              <!-- BEFORE Column -->
-              <div style="background: rgba(239, 68, 68, 0.06); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: var(--radius-sm); padding: 1rem;">
-                <div style="display: flex; align-items: center; gap: 0.4rem; color: #EF4444; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.6rem;">
-                  <span>❌</span> BEFORE (v1 Bottlenecks & Friction)
-                </div>
-                <ul style="padding-left: 1.1rem; font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; margin: 0;">
-                  <li style="margin-bottom: 0.5rem;"><strong>Background Recompute Lag:</strong> Every chip tap called parent <code>setState()</code>, recalculating hundreds of transactions and re-rendering the home screen while the modal was open.</li>
-                  <li style="margin-bottom: 0.5rem;"><strong>Uncommitted State Mutation:</strong> Filters updated immediately on tap. Dismissing or swiping away the sheet retained unintended filter selections.</li>
-                  <li style="margin-bottom: 0.5rem;"><strong>Lost Off-Screen Apply Button:</strong> 'Apply Filters' sat at the bottom of an unconstrained scroll view, pushed off-screen by 20+ category chips.</li>
-                  <li style="margin-bottom: 0.5rem;"><strong>Blind Filtering:</strong> Users had zero feedback on whether their filter combination matched any transactions until after closing the sheet.</li>
-                  <li><strong>Plain Text Chips:</strong> Payment methods and transaction types lacked icons and modern segmented styling.</li>
-                </ul>
-              </div>
-
-              <!-- AFTER Column -->
-              <div style="background: rgba(0, 181, 112, 0.08); border: 1px solid rgba(0, 181, 112, 0.35); border-radius: var(--radius-sm); padding: 1rem;">
-                <div style="display: flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.6rem;">
-                  <span>✨</span> AFTER (v2 Optimized Architecture)
-                </div>
-                <ul style="padding-left: 1.1rem; font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; margin: 0;">
-                  <li style="margin-bottom: 0.5rem;"><strong>Zero-Lag Local Draft State:</strong> All selections mutate local draft variables (<code>tempPeriod</code>, <code>tempCategories</code>, <code>tempPayments</code>, <code>tempType</code>). Parent screen only updates upon clicking 'Apply'.</li>
-                  <li style="margin-bottom: 0.5rem;"><strong>Safe Dismissal:</strong> Swiping down or tapping cancel cleanly discards draft changes without affecting active filters.</li>
-                  <li style="margin-bottom: 0.5rem;"><strong>Sticky Footer Action Bar:</strong> Pinned bottom bar with <code>[Clear All]</code> on the left and primary <code>[Apply Filters]</code> on the right, always accessible.</li>
-                  <li style="margin-bottom: 0.5rem;"><strong>Live Match Counter:</strong> Apply button dynamically calculates and displays live matching results in real-time (e.g. <code>Apply Filters (18 matches)</code>).</li>
-                  <li><strong>Modern M3 Styling:</strong> 3-way segmented type toggle (<code>All</code>, <code>🟢 Income</code>, <code>🔴 Expense</code>) and iconized payment chips (Cash 💵, Card 💳, Bank 🏦, UPI 📱).</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- Implementation Roadmap for Filter V2 -->
           <div class="check-item completed" data-id="tx-7" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
@@ -1398,7 +1468,7 @@
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Decouple filter bottom sheet state from <code>_HomeScreenState</code> so chips mutate local draft variables with zero background recalculations until confirmed.</div>
+              <div class="item-desc">Isolates modal filter state from main screen so chips mutate local draft variables with zero background lag until confirmed.</div>
             </div>
           </div>
 
@@ -1412,7 +1482,7 @@
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Pin a fixed bottom footer with 'Clear All' and 'Apply Filters (X matches)', ensuring actions are always reachable regardless of list height.</div>
+              <div class="item-desc">Pins a fixed bottom footer with 'Clear All' and 'Apply Filters (X matches)', ensuring actions are always reachable.</div>
             </div>
           </div>
 
@@ -1426,298 +1496,384 @@
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Implement 3-way Income/Expense/All segmented selector and payment method chips with financial glyph icons.</div>
+              <div class="item-desc">3-way Income/Expense/All segmented selector and payment method chips with clear visual icons.</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Module 3: Follow-ups & Debt/Udhaar -->
+      <!-- Module 3: Debt & Follow-up Reminders -->
       <section class="section-card" id="module-followups" data-module="followups">
         <div class="section-header">
           <div class="section-title-wrap">
             <div class="section-icon">🤝</div>
-            <h2 class="section-title">5.3 Follow-ups & Debt (Udhaar) Reminders</h2>
+            <h2 class="section-title">Module 3: Debt & Follow-up Reminders (Udhaar)</h2>
           </div>
           <div class="section-actions">
             <button class="btn btn-secondary btn-copy-section" data-section="module-followups">Copy Section</button>
           </div>
         </div>
-        <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom: 0.75rem;">
-          Specialized module for tracking informal lending & borrowing (Paisa lena hai / Paisa dena hai) with automated communication tools.
+        <p class="module-overview-text">
+          Tracks pending customer debts and receivables with scheduled local alarm notifications and direct WhatsApp/Phone Call actions.
         </p>
 
+        <!-- Feature Spotlight: English & Customizable Reminder Templates (V2) -->
+        <div class="upgrade-card">
+          <div class="upgrade-header">
+            <div class="upgrade-title">
+              <span>💬</span> Architecture Spotlight: English &amp; Custom WhatsApp Reminder Templates (V2)
+            </div>
+            <span class="tag tag-p0">P0 Planned</span>
+          </div>
+          <p class="upgrade-desc">
+            Transitioning the hardcoded Roman Urdu WhatsApp reminder message into a standardized professional English template by default, and introducing a flexible user-configurable template engine with dynamic tokens (<code>{name}</code>, <code>{amount}</code>, <code>{date}</code>, <code>{book}</code>).
+          </p>
+
+          <div class="diff-grid">
+            <div class="diff-pane legacy">
+              <div class="diff-pane-title">❌ Previous v1 Limitations</div>
+              <ul class="diff-list">
+                <li>Hardcoded Roman Urdu text ("Assalam-o-Alaikum... Yeh Cash Book ki taraf se...") only</li>
+                <li>Unprofessional for formal business transactions or non-Urdu clientele</li>
+                <li>Zero user customization or ability to include merchant / store name</li>
+                <li>Cannot adjust tone (e.g. friendly vs urgent) or bank account details</li>
+              </ul>
+            </div>
+
+            <div class="diff-pane v2">
+              <div class="diff-pane-title">✨ v2 English &amp; Custom Template Architecture</div>
+              <ul class="diff-list">
+                <li>Professional English default template for both receivables ("To Receive") and payables ("To Pay")</li>
+                <li>User-customizable template editor (Settings / Follow-up dialog) with dynamic token placeholders</li>
+                <li>Persistent storage in SharedPreferences / Hive with one-tap "Reset to Default" button</li>
+                <li>Live interactive preview of populated reminder text before launching WhatsApp</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
         <div class="checklist-group">
-          <div class="check-item" data-id="fu-1" data-priority="p0">
+          <div class="check-item completed" data-id="fu-1" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Two-Way Debt Type Separation</span>
+                <span class="item-title">Debt (Udhaar) Tracking Engine</span>
                 <div class="item-tags">
                   <span class="tag tag-p0">P0</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Explicit categorization into <code>toReceive</code> (Customer Recovery) and <code>toPay</code> (Vendor/Supplier dues).</div>
+              <div class="item-desc">Classifies receivables ("To Receive") and payables ("To Pay") with contact details and due dates.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="fu-2" data-priority="p0">
+          <div class="check-item completed" data-id="fu-2" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Instant WhatsApp & Phone Launcher</span>
+                <span class="item-title">One-Tap WhatsApp & Call Shortcuts</span>
                 <div class="item-tags">
                   <span class="tag tag-p0">P0</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Pre-formatted polite payment reminder message launched directly in WhatsApp (via <code>url_launcher</code>) and one-tap direct call dialing.</div>
+              <div class="item-desc">Native intent launcher supporting both WhatsApp &amp; WhatsApp Business with pre-filled payment reminder text.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="fu-3" data-priority="p0">
+          <div class="check-item completed" data-id="fu-3" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Home Screen Urgent Follow-Up Banner</span>
+                <span class="item-title">Scheduled Local Notification Alerts</span>
                 <div class="item-tags">
                   <span class="tag tag-p0">P0</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Highlights overdue receivables and today's upcoming payments at the top of the main dashboard with pulsing urgency badges.</div>
+              <div class="item-desc">Schedules local alarms at 9:00 AM on the due date via <code>flutter_local_notifications</code>.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="fu-4" data-priority="p1">
+          <div class="check-item completed" data-id="fu-4" data-priority="p1">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Mark as Settled with Auto-Transaction Creation</span>
+                <span class="item-title">Mark Settled with Automatic Ledger Entry</span>
                 <div class="item-tags">
                   <span class="tag tag-p1">P1</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">When debt is settled, prompts user to automatically log a corresponding Income or Expense transaction to maintain cash accuracy.</div>
+              <div class="item-desc">Optionally creates a matching Cash In/Out transaction when a due is marked completed.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="fu-5" data-priority="p1">
+          <div class="check-item completed" data-id="fu-5" data-priority="p1">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Book-Scoped Follow-Up Isolation</span>
+                <span class="item-title">Overdue vs Upcoming Visual Tabs</span>
                 <div class="item-tags">
                   <span class="tag tag-p1">P1</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Each follow-up is tagged with <code>bookId</code>, ensuring shop customer debts don't mix into personal debt lists.</div>
+              <div class="item-desc">Segregates follow-ups into Overdue (highlighted in red) and Upcoming/Completed tabs.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="fu-6" data-priority="p1">
+          <div class="check-item completed" data-id="fu-6" data-priority="p1">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Follow-Up Interstitial Ad Manager</span>
+                <span class="item-title">Contact Picker Integration</span>
                 <div class="item-tags">
                   <span class="tag tag-p1">P1</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Non-intrusive full-screen ad preloaded and displayed upon saving follow-up reminders (subject to frequency caps).</div>
+              <div class="item-desc">Picks customer phone number and name directly from phone address book with zero manual typing.</div>
+            </div>
+          </div>
+
+          <div class="check-item completed" data-id="fu-7" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Standardized Professional English WhatsApp Template (Default)</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Update <code>FollowUpLauncher.buildReminderMessage</code> default text to professional English for both receivables (polite payment reminder with contact name, amount, and due date) and payables.</div>
+            </div>
+          </div>
+
+          <div class="check-item completed" data-id="fu-8" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Customizable Reminder Template Editor with Dynamic Tokens</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Dedicated UI in Settings and Follow-Up actions allowing users to craft custom reminder messages with dynamic tokens: <code>{name}</code>, <code>{amount}</code>, <code>{date}</code>, and <code>{book}</code>.</div>
+            </div>
+          </div>
+
+          <div class="check-item completed" data-id="fu-9" data-priority="p1">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">One-Tap Template Reset &amp; Pre-Send Message Preview</span>
+                <div class="item-tags">
+                  <span class="tag tag-p1">P1</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Provides a one-tap 'Reset to Default English' button and a pre-send review modal displaying the rendered message before launching WhatsApp or copying text.</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Module 4: Financial Goals -->
+      <!-- Module 4: Financial Goals & Budgeting -->
       <section class="section-card" id="module-goals" data-module="goals">
         <div class="section-header">
           <div class="section-title-wrap">
             <div class="section-icon">🎯</div>
-            <h2 class="section-title">5.4 Financial Goals & Budgeting</h2>
+            <h2 class="section-title">Module 4: Financial Goals & Budgeting</h2>
           </div>
           <div class="section-actions">
             <button class="btn btn-secondary btn-copy-section" data-section="module-goals">Copy Section</button>
           </div>
         </div>
+        <p class="module-overview-text">
+          Configurable monthly income targets, spending limits, and savings goals with automatic visual progress indicators.
+        </p>
 
         <div class="checklist-group">
-          <div class="check-item" data-id="goal-1" data-priority="p1">
+          <div class="check-item completed" data-id="goal-1" data-priority="p1">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Triple Target Metrics Configuration</span>
+                <span class="item-title">Monthly Budget Limits & Targets</span>
                 <div class="item-tags">
                   <span class="tag tag-p1">P1</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">User specifies: 1) Monthly Income Target, 2) Monthly Expense Cap, 3) Monthly Net Savings Goal.</div>
+              <div class="item-desc">Allows users to define monthly target income, expense ceilings, and savings goals in Hive box.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="goal-2" data-priority="p1">
+          <div class="check-item completed" data-id="goal-2" data-priority="p1">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Visual Progress Rings & Percentage Trackers</span>
+                <span class="item-title">Budget Health Gauge Card</span>
                 <div class="item-tags">
                   <span class="tag tag-p1">P1</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Interactive circular progress indicators showing real-time budget utilization vs. remaining balance.</div>
+              <div class="item-desc">Visual progress bar displaying budget consumption percentage with dynamic color shifts (Green &rarr; Orange &rarr; Red).</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="goal-3" data-priority="p1">
+          <div class="check-item completed" data-id="goal-3" data-priority="p1">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Over-Budget Warning Trigger</span>
+                <span class="item-title">Over-Budget Warning Banner</span>
                 <div class="item-tags">
                   <span class="tag tag-p1">P1</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">UI switches to amber/red alert states once current monthly expenses breach 85% and 100% of the defined cap.</div>
+              <div class="item-desc">Prominent visual alert triggered on Home Screen whenever expenses exceed 90% and 100% of defined budget.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="goal-4" data-priority="p2">
+          <div class="check-item completed" data-id="goal-4" data-priority="p2">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Goal History & Monthly Rollover</span>
+                <span class="item-title">Historical Goal Achievement Stats</span>
                 <div class="item-tags">
                   <span class="tag tag-p2">P2</span>
-                  <span class="tag tag-p2">Roadmap</span>
+                  <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Store historical monthly goal achievement records to calculate 6-month budget adherence trends.</div>
+              <div class="item-desc">Tracks previous months' savings performance and goal completion metrics.</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Module 5: Analytics & Visual Reports -->
+      <!-- Module 5: Analytics & Visual Charts -->
       <section class="section-card" id="module-analysis" data-module="analysis">
         <div class="section-header">
           <div class="section-title-wrap">
             <div class="section-icon">📊</div>
-            <h2 class="section-title">5.5 Analytics & Visual Charts (fl_chart)</h2>
+            <h2 class="section-title">Module 5: Analytics & Visual Charts</h2>
           </div>
           <div class="section-actions">
             <button class="btn btn-secondary btn-copy-section" data-section="module-analysis">Copy Section</button>
           </div>
         </div>
+        <p class="module-overview-text">
+          Interactive touch-enabled charts powered by <code>fl_chart</code> with monthly comparisons, category distributions, and payment mode breakdowns.
+        </p>
 
         <div class="checklist-group">
-          <div class="check-item" data-id="chart-1" data-priority="p0">
+          <div class="check-item completed" data-id="chart-1" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Cash Flow Trend Curve (LineChart)</span>
+                <span class="item-title">Income vs. Expense Bar Chart</span>
                 <div class="item-tags">
                   <span class="tag tag-p0">P0</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Smooth bezier curve showing daily cumulative balance trajectory throughout the selected period.</div>
+              <div class="item-desc">Dual bar visualization comparing monthly inflows against outflows with tap tooltips.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="chart-2" data-priority="p0">
+          <div class="check-item completed" data-id="chart-2" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Monthly Income vs. Expense Comparison (BarChart)</span>
+                <span class="item-title">Category Spending Donut Pie Chart</span>
                 <div class="item-tags">
                   <span class="tag tag-p0">P0</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Grouped dual bar chart comparing Total Income (Emerald) against Total Expenses (Red) over 6 months.</div>
+              <div class="item-desc">Interactive donut chart showing spending percentages per category with responsive legend.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="chart-3" data-priority="p1">
+          <div class="check-item completed" data-id="chart-3" data-priority="p1">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Category Spending Distribution (Pie/Donut Chart)</span>
+                <span class="item-title">Cash Flow Trend Line Chart</span>
                 <div class="item-tags">
                   <span class="tag tag-p1">P1</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Segmented donut chart displaying percentage share of each category (e.g., 40% Food, 25% Rent) with interactive tooltips.</div>
+              <div class="item-desc">Curved line chart showing running balance accumulation over time.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="chart-4" data-priority="p1">
+          <div class="check-item completed" data-id="chart-4" data-priority="p1">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Date Period Presets (Week, Month, Year, Custom)</span>
+                <span class="item-title">Payment Method Share Breakdown</span>
                 <div class="item-tags">
                   <span class="tag tag-p1">P1</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">One-tap segmented control buttons to toggle graph calculations across different time horizons.</div>
+              <div class="item-desc">Proportional analysis of payments (Cash, Online, Card, Bank, UPI).</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="chart-5" data-priority="p2">
+          <div class="check-item completed" data-id="chart-5" data-priority="p2">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">AI Financial Insights & Spending Anomaly Detection</span>
+                <span class="item-title">Custom Date Range Filtering for Charts</span>
                 <div class="item-tags">
                   <span class="tag tag-p2">P2</span>
-                  <span class="tag tag-p2">Roadmap</span>
+                  <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Automated tips highlighting spike in expenses (e.g. "Fuel spending increased by 35% compared to last week").</div>
+              <div class="item-desc">Enables custom date picker selection to isolate chart metrics for specific quarters or audit intervals.</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Module 6: Reports & Export -->
+      <!-- Module 6: PDF & CSV Report Generator -->
       <section class="section-card" id="module-reports" data-module="reports">
         <div class="section-header">
           <div class="section-title-wrap">
             <div class="section-icon">📑</div>
-            <h2 class="section-title">5.6 PDF & CSV Statement Generation</h2>
+            <h2 class="section-title">Module 6: PDF & CSV Report Generator</h2>
           </div>
           <div class="section-actions">
             <button class="btn btn-secondary btn-copy-section" data-section="module-reports">Copy Section</button>
           </div>
         </div>
+        <p class="module-overview-text">
+          Generates professional, printable PDF statements and CSV spreadsheet exports with custom date ranges, book titles, and share shortcuts.
+        </p>
 
         <div class="checklist-group">
-          <div class="check-item" data-id="rep-1" data-priority="p0">
+          <div class="check-item completed" data-id="rep-1" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Branded PDF Account Statement</span>
+                <span class="item-title">Professional PDF Statement Generator</span>
                 <div class="item-tags">
                   <span class="tag tag-p0">P0</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Generates professional formatted PDF documents featuring book title, date range, summary cards, and itemized transaction tables.</div>
+              <div class="item-desc">Generates formatted multi-page PDF statements with company title, date intervals, summaries, and itemized entries.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="rep-2" data-priority="p0">
+          <div class="check-item completed" data-id="rep-2" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
@@ -1727,68 +1883,85 @@
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Creates clean RFC 4180 compliant CSV files importable into Microsoft Excel, Google Sheets, or QuickBooks.</div>
+              <div class="item-desc">Standard CSV file generation compatible with Microsoft Excel, Google Sheets, and accounting packages.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="rep-3" data-priority="p0">
+          <div class="check-item completed" data-id="rep-3" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Native Share Sheet Integration (share_plus)</span>
+                <span class="item-title">Filtered Export Engine</span>
                 <div class="item-tags">
                   <span class="tag tag-p0">P0</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Direct file sharing via WhatsApp chats, Gmail attachments, Bluetooth, or local file manager saves.</div>
+              <div class="item-desc">Allows users to export reports constrained to specific categories, transaction types, or date ranges.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="rep-4" data-priority="p1">
+          <div class="check-item completed" data-id="rep-4" data-priority="p1">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Report Export Bottom Sheet Modal</span>
+                <span class="item-title">Native Share &amp; Save Integration</span>
                 <div class="item-tags">
                   <span class="tag tag-p1">P1</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Interactive modal allows users to select date boundaries and report format (PDF vs. CSV) before generating.</div>
+              <div class="item-desc">Saves reports directly into phone Downloads folder and opens native Android share sheet for WhatsApp/Email sharing.</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Module 7: Security & App Lock -->
+      <!-- Module 7: Security, PIN & Biometric Lock -->
       <section class="section-card" id="module-security" data-module="security">
         <div class="section-header">
           <div class="section-title-wrap">
             <div class="section-icon">🔒</div>
-            <h2 class="section-title">5.7 Security, Biometrics & Pattern Lock</h2>
+            <h2 class="section-title">Module 7: Security, PIN & Biometric Lock</h2>
           </div>
           <div class="section-actions">
             <button class="btn btn-secondary btn-copy-section" data-section="module-security">Copy Section</button>
           </div>
         </div>
+        <p class="module-overview-text">
+          Protects sensitive financial records using device biometrics, custom 4-digit PIN lock, and a configurable Recent Apps Privacy Veil.
+        </p>
 
         <div class="checklist-group">
-          <div class="check-item" data-id="sec-1" data-priority="p0">
+          <div class="check-item completed" data-id="sec-1" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Biometric Authentication (Fingerprint / FaceID)</span>
+                <span class="item-title">Biometric Unlock (Fingerprint / Face ID)</span>
                 <div class="item-tags">
                   <span class="tag tag-p0">P0</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Hardware-backed biometric prompt using Flutter <code>local_auth</code> with fallback to custom pattern/PIN.</div>
+              <div class="item-desc">Uses <code>local_auth</code> to prompt hardware biometric verification upon app resume and startup.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="sec-2" data-priority="p0">
+          <div class="check-item completed" data-id="sec-2" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">4-Digit PIN Security Keypad</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Custom PIN entry pad with visual dot indicators and encrypted local storage of passcode.</div>
+            </div>
+          </div>
+
+          <div class="check-item completed" data-id="sec-3" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
@@ -1798,21 +1971,7 @@
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Fluid custom painter canvas (<code>pattern_lock_canvas.dart</code>) allowing users to draw and verify 4-to-9 node unlock patterns.</div>
-            </div>
-          </div>
-
-          <div class="check-item" data-id="sec-3" data-priority="p0">
-            <div class="check-box-custom"></div>
-            <div class="item-content">
-              <div class="item-header">
-                <span class="item-title">App Lifecycle Auto-Lock Wrapper</span>
-                <div class="item-tags">
-                  <span class="tag tag-p0">P0</span>
-                  <span class="tag tag-status-done">Implemented</span>
-                </div>
-              </div>
-              <div class="item-desc">Intercepts app lifecycle events; immediately displays security screen when app is minimized or resumed from background.</div>
+              <div class="item-desc">Smooth tactile gesture canvas pattern lock alternative for fast visual unlocking.</div>
             </div>
           </div>
 
@@ -1820,98 +1979,101 @@
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Privacy Veil in Recent Apps Task Switcher</span>
+                <span class="item-title">Recent Apps Privacy Veil (Configurable)</span>
                 <div class="item-tags">
                   <span class="tag tag-p1">P1</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Obscure financial ledger previews in the Android/iOS task switcher thumbnail to prevent shoulder surfing. Dual-layer defense: Flutter-level PrivacyVeil overlay and native Android WindowManager.FLAG_SECURE.</div>
+              <div class="item-desc">Protects financial ledger previews in the task switcher. Defaults to off so users can capture screenshots freely, with easy toggle in Settings.</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Module 8: Google Drive Cloud Backup -->
+      <!-- Module 8: Encrypted Cloud Backup & Sync -->
       <section class="section-card" id="module-backup" data-module="backup">
         <div class="section-header">
           <div class="section-title-wrap">
             <div class="section-icon">☁️</div>
-            <h2 class="section-title">5.8 Encrypted Google Drive Backup & Sync</h2>
+            <h2 class="section-title">Module 8: Encrypted Cloud Backup & Sync</h2>
           </div>
           <div class="section-actions">
             <button class="btn btn-secondary btn-copy-section" data-section="module-backup">Copy Section</button>
           </div>
         </div>
+        <p class="module-overview-text">
+          Zero-knowledge encrypted cloud backups using private Google Drive AppData folder with version history safeguards and overwrite protection.
+        </p>
 
         <div class="checklist-group">
-          <div class="check-item" data-id="bak-1" data-priority="p0">
+          <div class="check-item completed" data-id="bak-1" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">OAuth 2.0 Silent & Interactive Google Sign-In</span>
+                <span class="item-title">Google Drive AppData Folder Sync</span>
                 <div class="item-tags">
                   <span class="tag tag-p0">P0</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Secure authorization requesting only <code>drive.appdata</code> scope, keeping backup files private and hidden from general Google Drive lists.</div>
+              <div class="item-desc">Uploads database snapshots into the hidden, sandboxed <code>appDataFolder</code> on the user's private Google Drive.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="bak-2" data-priority="p0">
+          <div class="check-item completed" data-id="bak-2" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">AES-256 Client-Side Backup Encryption</span>
+                <span class="item-title">AES-256 Encryption at Rest</span>
                 <div class="item-tags">
                   <span class="tag tag-p0">P0</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Full payload encryption using the <code>encrypt</code> library prior to network transmission, ensuring total zero-knowledge data privacy.</div>
+              <div class="item-desc">Encrypts all backup payload binaries prior to upload, ensuring zero plaintext cloud exposure.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="bak-3" data-priority="p0">
+          <div class="check-item completed" data-id="bak-3" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">One-Tap Restore with Database Hot Reload</span>
+                <span class="item-title">One-Tap Restore & Migration</span>
                 <div class="item-tags">
                   <span class="tag tag-p0">P0</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Downloads latest backup from Google Drive, decrypts payload, verifies checksum, and restores all books & follow-ups smoothly.</div>
+              <div class="item-desc">Seamlessly restores books, transactions, and categories on new devices during fresh setup.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="bak-4" data-priority="p1">
+          <div class="check-item completed" data-id="bak-4" data-priority="p1">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Backup Metadata & Timestamp Verification</span>
+                <span class="item-title">Cloud Backup Version History Safeguards</span>
                 <div class="item-tags">
                   <span class="tag tag-p1">P1</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Displays "Last Backed Up: DD/MM/YYYY hh:mm" and backup file size on settings screen for user reassurance.</div>
+              <div class="item-desc">Maintains version timestamps and detects conflicts before overwriting newer local or cloud data.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="bak-5" data-priority="p2">
+          <div class="check-item completed" data-id="bak-5" data-priority="p2">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Automated Scheduled Daily/Weekly Cloud Backup</span>
+                <span class="item-title">Auto-Sync on App Close & Daily Triggers</span>
                 <div class="item-tags">
                   <span class="tag tag-p2">P2</span>
-                  <span class="tag tag-p2">Roadmap</span>
+                  <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Background worker trigger to auto-upload encrypted delta backup over Wi-Fi once per day.</div>
+              <div class="item-desc">Background synchronizer pushing incremental updates when on unmetered Wi-Fi.</div>
             </div>
           </div>
         </div>
@@ -1922,43 +2084,32 @@
         <div class="section-header">
           <div class="section-title-wrap">
             <div class="section-icon">🔔</div>
-            <h2 class="section-title">5.9 Notification Engine (Local + FCM)</h2>
+            <h2 class="section-title">Module 9: Notification Engine (Local + FCM)</h2>
           </div>
           <div class="section-actions">
             <button class="btn btn-secondary btn-copy-section" data-section="module-notifications">Copy Section</button>
           </div>
         </div>
+        <p class="module-overview-text">
+          High-reliability notification delivery combining scheduled offline Android alarms and Firebase Cloud Messaging for tester approval notifications.
+        </p>
 
         <div class="checklist-group">
-          <div class="check-item" data-id="notif-1" data-priority="p0">
+          <div class="check-item completed" data-id="notif-1" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Scheduled Local Follow-Up Alerts</span>
+                <span class="item-title">Offline Scheduled Due Alarms</span>
                 <div class="item-tags">
                   <span class="tag tag-p0">P0</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Uses <code>flutter_local_notifications</code> with timezone support to trigger reminders at 9:00 AM on the follow-up due date.</div>
+              <div class="item-desc">Fires exact-time notifications for pending customer debts without requiring internet connectivity.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="notif-2" data-priority="p1">
-            <div class="check-box-custom"></div>
-            <div class="item-content">
-              <div class="item-header">
-                <span class="item-title">Daily Evening Bookkeeping Reminder</span>
-                <div class="item-tags">
-                  <span class="tag tag-p1">P1</span>
-                  <span class="tag tag-status-done">Implemented</span>
-                </div>
-              </div>
-              <div class="item-desc">Configurable evening prompt ("Did you forget to log today's expenses?") to foster habitual daily entry.</div>
-            </div>
-          </div>
-
-          <div class="check-item" data-id="notif-3" data-priority="p1">
+          <div class="check-item completed" data-id="notif-2" data-priority="p1">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
@@ -1968,11 +2119,25 @@
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Remote push channel for major app feature updates, security bulletins, and educational tips.</div>
+              <div class="item-desc">Device token registration and remote broadcast support for beta tester approvals and app updates.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="notif-4" data-priority="p1">
+          <div class="check-item completed" data-id="notif-3" data-priority="p1">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Interactive Notification Action Triggers</span>
+                <div class="item-tags">
+                  <span class="tag tag-p1">P1</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Notification taps route directly to corresponding views: Follow-up cards or the Beta Testing Hub.</div>
+            </div>
+          </div>
+
+          <div class="check-item completed" data-id="notif-4" data-priority="p1">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
@@ -1982,320 +2147,299 @@
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Explicit runtime permission modal requested contextually when setting a follow-up or enabling notifications.</div>
+              <div class="item-desc">Graceful runtime prompt explaining reminder benefits before requesting <code>POST_NOTIFICATIONS</code>.</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Module 10: Monetization & Ads -->
+      <!-- Module 10: Ads & Monetization -->
       <section class="section-card" id="module-ads" data-module="ads">
         <div class="section-header">
           <div class="section-title-wrap">
             <div class="section-icon">💰</div>
-            <h2 class="section-title">5.10 Monetization & Ad Network Mediation</h2>
+            <h2 class="section-title">Module 10: Monetization & Ad Network Mediation</h2>
           </div>
           <div class="section-actions">
             <button class="btn btn-secondary btn-copy-section" data-section="module-ads">Copy Section</button>
           </div>
         </div>
+        <p class="module-overview-text">
+          Sustainable monetization through Google Mobile Ads (AdMob) with Meta Audience Network mediation, frequency capping, and GDPR consent dialogs.
+        </p>
 
-        <div class="checklist-group">
-          <div class="check-item" data-id="ad-1" data-priority="p0">
-            <div class="check-box-custom"></div>
-            <div class="item-content">
-              <div class="item-header">
-                <span class="item-title">Centralized Ad Unit Configuration (AdConfig)</span>
-                <div class="item-tags">
-                  <span class="tag tag-p0">P0</span>
-                  <span class="tag tag-status-done">Implemented</span>
-                </div>
-              </div>
-              <div class="item-desc">Single-toggle architecture for test vs production AdMob Unit IDs (Banner, Report Interstitial, Follow-Up Interstitial).</div>
+        <!-- Architecture Spotlight: Interstitial Lifecycle Optimization & Ghost Request Elimination -->
+        <div class="upgrade-card">
+          <div class="upgrade-header">
+            <div class="upgrade-title">
+              <span>🎯</span> Architecture Spotlight: Interstitial Lifecycle Optimization &amp; Ghost Request Elimination (V2)
             </div>
+            <span class="tag tag-p0">P0 Planned</span>
           </div>
+          <p class="upgrade-desc">
+            Resolving the AdMob Show Rate degradation caused by aggressive post-dismiss auto-preloading (<code>unawaited(preloadAd())</code>). Transitioning to strict Just-In-Time (JIT) lifecycle-scoped preloading exclusively during user form entry (<code>initState</code>), eliminating redundant background ad requests when users perform one-off actions.
+          </p>
 
-          <div class="check-item" data-id="ad-2" data-priority="p0">
-            <div class="check-box-custom"></div>
-            <div class="item-content">
-              <div class="item-header">
-                <span class="item-title">Sticky Bottom Adaptive Banner Ad</span>
-                <div class="item-tags">
-                  <span class="tag tag-p0">P0</span>
-                  <span class="tag tag-status-done">Implemented</span>
-                </div>
-              </div>
-              <div class="item-desc">Smooth responsive banner widget loaded cleanly above system navigation bar without layout jumps.</div>
+          <div class="diff-grid">
+            <div class="diff-pane legacy">
+              <div class="diff-pane-title">❌ Current Wasteful Post-Dismiss Preload</div>
+              <ul class="diff-list">
+                <li>Ad dismissed ➔ <code>unawaited(preloadAd())</code> fires immediately in background.</li>
+                <li>When user only intends to create a single follow-up or export one report, the secondary ad request is wasted.</li>
+                <li>Unused ad sits in memory until 1-hour expiry, degrading AdMob <strong>Show Rate (Impressions ÷ Requests)</strong> below 50%.</li>
+                <li>Consumes unnecessary mobile data, battery cycles, and risks AdMob fill-rate algorithmic penalties.</li>
+              </ul>
             </div>
-          </div>
 
-          <div class="check-item" data-id="ad-3" data-priority="p1">
-            <div class="check-box-custom"></div>
-            <div class="item-content">
-              <div class="item-header">
-                <span class="item-title">Meta Audience Network (Facebook) Mediation</span>
-                <div class="item-tags">
-                  <span class="tag tag-p1">P1</span>
-                  <span class="tag tag-status-done">Implemented</span>
-                </div>
-              </div>
-              <div class="item-desc">Integrated <code>gma_mediation_meta</code> adapter for real-time eCPM bidding competition maximizing ad revenue.</div>
-            </div>
-          </div>
-
-          <div class="check-item" data-id="ad-4" data-priority="p1">
-            <div class="check-box-custom"></div>
-            <div class="item-content">
-              <div class="item-header">
-                <span class="item-title">Preloaded Interstitial Ad Caching & Frequency Caps</span>
-                <div class="item-tags">
-                  <span class="tag tag-p1">P1</span>
-                  <span class="tag tag-status-done">Implemented</span>
-                </div>
-              </div>
-              <div class="item-desc">Preloads ads during splash screen initialization to ensure zero lag upon triggers (e.g. exporting reports).</div>
+            <div class="diff-pane v2">
+              <div class="diff-pane-title">✨ Optimized JIT Lifecycle Architecture (Solution)</div>
+              <ul class="diff-list">
+                <li>Strip <code>unawaited(preloadAd())</code> from <code>onAdDismissedFullScreenContent</code> &amp; <code>onAdFailedToShowFullScreenContent</code>.</li>
+                <li>Preload strictly on-demand when the user opens the intent screen (<code>AddFollowUpScreen.initState()</code>, <code>ExportReportSheet.initState()</code>).</li>
+                <li>Form entry duration (5–15s) comfortably shields the 1–2s ad download latency, guaranteeing 0ms save transition without background waste.</li>
+                <li>Guarantees clean 90%+ AdMob Show Rate, zero ghost requests, and lower memory/battery footprint.</li>
+              </ul>
             </div>
           </div>
         </div>
 
-        <!-- Critical Production Incident & Root Cause Analysis -->
-        <div style="margin-top: 1.75rem; border-top: 1px dashed var(--border-subtle); padding-top: 1.5rem;">
-          <div style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.5rem;">
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
-              <div style="display: flex; align-items: center; gap: 0.5rem;">
-                <span style="font-size: 1.25rem;">⚠️</span>
-                <span style="font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: #F87171;">
-                  CRITICAL DEFECT REPORT: Follow-Up Interstitial Ad Show-Rate Drop (0.43%)
-                </span>
+        <div class="checklist-group">
+          <div class="check-item completed" data-id="ad-1" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Adaptive Banner Ads</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
               </div>
-              <span class="tag tag-p0" style="font-size: 0.75rem; padding: 2px 10px;">High Revenue Impact</span>
-            </div>
-
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 1rem;">
-              Production metrics for ad unit <code>C_F_ups_Interstitial</code> (<code>ca-app-pub-7531348818625320/2870273086</code>) reveal an acute discrepancy between 
-              matched ad requests (466) and successfully rendered impressions (<strong>only 2</strong>), yielding a catastrophic <strong>0.43% Show Rate</strong>. 
-              Despite an extraordinary <strong>eCPM of $41.60</strong>, total revenue is restricted to $0.08 due to 464 unrendered and expired ads.
-            </p>
-
-            <div class="table-container" style="margin: 0.75rem 0;">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Ad Unit</th>
-                    <th>Requests</th>
-                    <th>Matched (Fill)</th>
-                    <th>Impressions</th>
-                    <th>Show Rate</th>
-                    <th>Observed eCPM</th>
-                    <th>Diagnosis</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr style="background: rgba(239, 68, 68, 0.05);">
-                    <td><strong>C_F_ups_Interstitial</strong></td>
-                    <td>466</td>
-                    <td>466 (100%)</td>
-                    <td style="color: #F87171; font-weight: 700;">2</td>
-                    <td style="color: #F87171; font-weight: 700;">0.43%</td>
-                    <td>$41.60</td>
-                    <td><span class="tag tag-p0">Severe Lag / Premature Pop</span></td>
-                  </tr>
-                  <tr>
-                    <td><strong>C_E_R_Interstitial</strong> (Reports)</td>
-                    <td>488</td>
-                    <td>488 (100%)</td>
-                    <td style="color: var(--primary); font-weight: 700;">18</td>
-                    <td>3.69%</td>
-                    <td>$3.81</td>
-                    <td><span class="tag tag-p1">Preloaded on Screen Entry</span></td>
-                  </tr>
-                  <tr>
-                    <td><strong>CashBook_Banner_Android</strong></td>
-                    <td>2,056</td>
-                    <td>1,014 (49.3%)</td>
-                    <td style="color: var(--primary); font-weight: 700;">800</td>
-                    <td>78.90%</td>
-                    <td>$0.21</td>
-                    <td><span class="tag tag-status-done">Healthy Inline Baseline</span></td>
-                  </tr>
-                </tbody>
-              </table>
+              <div class="item-desc">Anchored bottom banners dynamically sized to screen width on Home and Analysis screens.</div>
             </div>
           </div>
 
-          <!-- Root Causes Grid -->
-          <h3 style="font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.85rem; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
-            <span>🔍</span> Root Cause Analysis: Where is the Lag & Drop-off Happening?
-          </h3>
-
-          <div class="grid-2" style="margin-bottom: 1.5rem;">
-            <div class="mini-card" style="border-left: 3px solid #EF4444;">
-              <div class="mini-card-title" style="color: #F87171;">1. Premature Global Preload in main.dart</div>
-              <div class="mini-card-body">
-                <code>main.dart:53</code> calls <code>FollowUpInterstitialAdManager.preloadAd()</code> unconditionally on every single app launch. 
-                Users opening the app for balance checks never create a follow-up; AdMob 1-hour expiration TTL kills the loaded ad in background, 
-                artificially inflating requests to 466 with 0 impressions.
+          <div class="check-item completed" data-id="ad-2" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Preloaded Interstitial Ads with Frequency Capping</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
               </div>
-            </div>
-
-            <div class="mini-card" style="border-left: 3px solid #EF4444;">
-              <div class="mini-card-title" style="color: #F87171;">2. Missing Preload on Form Screen Entry</div>
-              <div class="mini-card-body">
-                <code>AddFollowUpScreen.initState()</code> has <strong>zero preload logic</strong>. 
-                Users spend 15 to 45 seconds filling out contact name, amount, and date/time. This valuable form-filling duration is completely wasted 
-                instead of silently caching the ad in background.
-              </div>
-            </div>
-
-            <div class="mini-card" style="border-left: 3px solid #F59E0B;">
-              <div class="mini-card-title" style="color: #FBBF24;">3. Double HTTP 204 Network Ping Latency</div>
-              <div class="mini-card-body">
-                When "Save" is tapped, <code>add_follow_up_screen.dart:149</code> executes <code>ConnectivityHelper.hasInternetConnection()</code> (2-3s). 
-                Immediately after, <code>showAdThen():80</code> executes the exact same HTTP check <strong>a second time</strong>. 
-                Back-to-back TCP/TLS handshakes create 4-6s cumulative lag, triggering false offline fallbacks.
-              </div>
-            </div>
-
-            <div class="mini-card" style="border-left: 3px solid #F59E0B;">
-              <div class="mini-card-title" style="color: #FBBF24;">4. 5-Second Timeout Race Condition</div>
-              <div class="mini-card-body">
-                Because no ad is ready, <code>showAdThen()</code> attempts an on-demand load with a 5-second timeout. 
-                Double internet ping (3s) + AdMob network delivery (3-5s) exceeds the 5s ceiling. 
-                The timeout triggers <code>onComplete()</code>, which executes <code>Navigator.pop()</code> and closes the screen. 
-                The ad finishes loading 2s later into an empty graveyard with no visible context.
-              </div>
-            </div>
-
-            <div class="mini-card" style="border-left: 3px solid #3B82F6; grid-column: 1 / -1;">
-              <div class="mini-card-title" style="color: #60A5FA;">5. Redundant Internet Pre-Flight on Already Cached Ads</div>
-              <div class="mini-card-body">
-                If an ad is already loaded (<code>_interstitialAd != null</code>), its creative and video assets are <strong>already cached locally</strong> on the device. 
-                Testing internet via Google 204 before calling <code>ad.show()</code> is architecturally redundant and actively blocks pre-cached ads from rendering whenever mobile connectivity fluctuates.
-              </div>
+              <div class="item-desc">Displays interstitial ads on natural breaks (e.g. statement export, follow-up saves) with cool-down timers.</div>
             </div>
           </div>
 
-          <!-- Proposed Architecture Solution -->
-          <div style="background: rgba(0, 181, 112, 0.06); border: 1px solid rgba(0, 181, 112, 0.3); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.5rem;">
-            <h3 style="font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--primary-light); display: flex; align-items: center; gap: 0.5rem;">
-              <span>💡</span> Architecture Solution & Remediation Strategy (Target: 75%+ Show Rate)
-            </h3>
-            <ul style="padding-left: 1.2rem; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
-              <li><strong>Contextual Lifecycle Preloading:</strong> Remove preload from <code>main.dart</code>. Call <code>FollowUpInterstitialAdManager.instance.preloadAd()</code> inside <code>AddFollowUpScreen.initState()</code>. The ad will load silently while the user types, guaranteeing 0ms wait on Save.</li>
-              <li><strong>Zero-Latency Instant Render:</strong> In <code>showAdThen()</code>, check <code>if (_interstitialAd != null)</code> immediately at line 1. Render the cached ad directly without any preceding network verification.</li>
-              <li><strong>Single-Point Connectivity Verification:</strong> Rely exclusively on the internet check already performed during form validation in <code>_saveFollowUp()</code>. Do not run duplicate HTTP socket pings in the ad manager.</li>
-              <li><strong>Safety Fallback & Smooth User Feedback:</strong> If a user saves so fast that the ad is still loading, show a brief progress overlay ("Finalizing...") instead of popping the screen and abandoning the ad mid-flight.</li>
-              <li><strong>Automatic Post-Dismissal Refresh:</strong> Preload the next ad in <code>onAdDismissedFullScreenContent</code> so subsequent edits within the same session remain instantaneous.</li>
-            </ul>
+          <div class="check-item completed" data-id="ad-3" data-priority="p1">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Meta Audience Network Mediation</span>
+                <div class="item-tags">
+                  <span class="tag tag-p1">P1</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">AdMob mediation adapter integrating Meta ad demand for higher global fill rates and eCPMs.</div>
+            </div>
           </div>
 
-          <!-- Actionable Remediation Checklist -->
-          <h3 style="font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
-            <span>📋</span> Remediation Action Items & Acceptance Checklist
-          </h3>
-
-          <div class="checklist-group">
-            <div class="check-item completed" data-id="ad-fix-1" data-priority="p0">
-              <div class="check-box-custom"></div>
-              <div class="item-content">
-                <div class="item-header">
-                  <span class="item-title">De-couple Follow-Up Preload from main.dart App Startup</span>
-                  <div class="item-tags">
-                    <span class="tag tag-p0">P0</span>
-                    <span class="tag tag-status-done">Resolved</span>
-                  </div>
+          <div class="check-item completed" data-id="ad-4" data-priority="p1">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">European UMP GDPR Privacy Consent</span>
+                <div class="item-tags">
+                  <span class="tag tag-p1">P1</span>
+                  <span class="tag tag-status-done">Implemented</span>
                 </div>
-                <div class="item-desc">Stop firing wasteful ad requests on general app launch where user never accesses follow-up features. Prevents AdMob 60-min TTL expirations.</div>
               </div>
+              <div class="item-desc">Google User Messaging Platform integration presenting mandatory consent dialogs in EEA and UK.</div>
             </div>
+          </div>
 
-            <div class="check-item completed" data-id="ad-fix-2" data-priority="p0">
-              <div class="check-box-custom"></div>
-              <div class="item-content">
-                <div class="item-header">
-                  <span class="item-title">Implement Contextual Preload in AddFollowUpScreen.initState()</span>
-                  <div class="item-tags">
-                    <span class="tag tag-p0">P0</span>
-                    <span class="tag tag-status-done">Resolved</span>
-                  </div>
+          <div class="check-item completed" data-id="ad-fix-1" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Follow-up Dedicated Interstitial Ad Manager</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
                 </div>
-                <div class="item-desc">Initiate background ad caching the instant user enters Add/Edit screen, utilizing the 15-30s form entry window to prepare the ad for instant display.</div>
               </div>
+              <div class="item-desc">Clean singleton in <code>follow_up_interstitial_ad_manager.dart</code> resolving ad loading conflicts.</div>
             </div>
+          </div>
 
-            <div class="check-item completed" data-id="ad-fix-3" data-priority="p0">
-              <div class="check-box-custom"></div>
-              <div class="item-content">
-                <div class="item-header">
-                  <span class="item-title">Eliminate Redundant Connectivity Ping in showAdThen()</span>
-                  <div class="item-tags">
-                    <span class="tag tag-p0">P0</span>
-                    <span class="tag tag-status-done">Resolved</span>
-                  </div>
+          <div class="check-item completed" data-id="ad-fix-2" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Strict Production Ad Unit ID Isolation</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
                 </div>
-                <div class="item-desc">Remove secondary <code>ConnectivityHelper.hasInternetConnection()</code> HTTP call inside <code>showAdThen()</code>, eliminating 2-3 seconds of artificial latency.</div>
               </div>
+              <div class="item-desc">Ensures test ad unit IDs are used in debug builds and live IDs load exclusively in release mode.</div>
             </div>
+          </div>
 
-            <div class="check-item completed" data-id="ad-fix-4" data-priority="p0">
-              <div class="check-box-custom"></div>
-              <div class="item-content">
-                <div class="item-header">
-                  <span class="item-title">Instant Rendering for Locally Cached _interstitialAd</span>
-                  <div class="item-tags">
-                    <span class="tag tag-p0">P0</span>
-                    <span class="tag tag-status-done">Resolved</span>
-                  </div>
+          <div class="check-item completed" data-id="ad-fix-3" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Save-Action Interstitial Triggers</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
                 </div>
-                <div class="item-desc">Immediately call <code>_showLoadedAd(onComplete)</code> if <code>_interstitialAd != null</code> without any preliminary network round-trips.</div>
               </div>
+              <div class="item-desc">Wired into <code>AddFollowUpScreen</code> save actions with robust dismiss listeners.</div>
             </div>
+          </div>
 
-            <div class="check-item completed" data-id="ad-fix-5" data-priority="p1">
-              <div class="check-box-custom"></div>
-              <div class="item-content">
-                <div class="item-header">
-                  <span class="item-title">Prevent Premature Navigator.pop() Screen Abandonment</span>
-                  <div class="item-tags">
-                    <span class="tag tag-p1">P1</span>
-                    <span class="tag tag-status-done">Resolved</span>
-                  </div>
+          <div class="check-item completed" data-id="ad-fix-4" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Anti-Spam Ad Frequency Capping</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
                 </div>
-                <div class="item-desc">Gracefully handle in-flight ad requests with an active saving indicator so the screen does not close 2 seconds before the ad returns.</div>
               </div>
+              <div class="item-desc">Prevents consecutive interstitial ad triggers within 60 seconds of a previous ad display.</div>
+            </div>
+          </div>
+
+          <div class="check-item completed" data-id="ad-fix-5" data-priority="p1">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Proactive Ad Preloading on Navigation</span>
+                <div class="item-tags">
+                  <span class="tag tag-p1">P1</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Preloads ad instances as soon as user opens creation screens to ensure instant playback upon save.</div>
+            </div>
+          </div>
+
+          <div class="check-item completed" data-id="ad-opt-1" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Eliminate Ghost Post-Dismiss Preloading in Ad Managers</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Remove redundant <code>unawaited(preloadAd())</code> calls from <code>onAdDismissedFullScreenContent</code> and <code>onAdFailedToShowFullScreenContent</code> in <code>FollowUpInterstitialAdManager</code>.</div>
+            </div>
+          </div>
+
+          <div class="check-item completed" data-id="ad-opt-2" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Strict Lifecycle-Scoped JIT Preloading</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Restrict interstitial ad requests strictly to user navigation entry points (<code>initState</code> in <code>AddFollowUpScreen</code>), ensuring ads are fetched solely upon demonstrated user intent.</div>
+            </div>
+          </div>
+
+          <div class="check-item" data-id="ad-opt-3" data-priority="p1">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">AdMob Show Rate Metric &amp; Expiration Safeguards</span>
+                <div class="item-tags">
+                  <span class="tag tag-p1">P1</span>
+                  <span class="tag tag-status-planned">Planned</span>
+                </div>
+              </div>
+              <div class="item-desc">Ensure 90%+ AdMob impression-to-request show rate compliance, graceful handling of expired cached instances (>1 hour) without UI freezes, and minimal network overhead.</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Module 11: Testing Gate & Closed Testing Lifecycle -->
+      <!-- Module 11: Testing Gate & Closed Testing Hub -->
       <section class="section-card" id="module-testing-gate" data-module="testing-gate">
         <div class="section-header">
           <div class="section-title-wrap">
-            <div class="section-icon">🛡️</div>
-            <h2 class="section-title">5.11 Testing Gate & Closed Testing Lifecycle</h2>
+            <div class="section-icon">🧪</div>
+            <h2 class="section-title">Module 11: Testing Gate & Closed Testing Hub</h2>
           </div>
           <div class="section-actions">
             <button class="btn btn-secondary btn-copy-section" data-section="module-testing-gate">Copy Section</button>
           </div>
         </div>
+        <p class="module-overview-text">
+          High-conversion tester onboarding architecture with clear separation between public Play Store apps and closed beta apps, featuring deep-linked notification triggers.
+        </p>
+
+        <!-- Feature Spotlight: Testing Hub V2 -->
+        <div class="upgrade-card">
+          <div class="upgrade-header">
+            <div class="upgrade-title">
+              <span>🚀</span> Architecture Spotlight: More Apps & Closed Testing Access Hub (V2)
+            </div>
+            <span class="tag tag-status-done">V2 Shipped</span>
+          </div>
+          <p class="upgrade-desc">
+            Universal 1-approval rule across all testing apps, separation of public apps with direct 1-tap install buttons, and interactive push notification deep-linking to <code>BetaTestingAppsSheet</code> with clear Google Play account guidance.
+          </p>
+
+          <div class="diff-grid">
+            <div class="diff-pane legacy">
+              <div class="diff-pane-title">❌ Previous v1 Limitations</div>
+              <ul class="diff-list">
+                <li>Misleading banner made users believe even public apps required access approval</li>
+                <li>Public and closed testing apps were mixed in one flat list</li>
+                <li>Notification tap only printed debug logs and opened daily ledger</li>
+                <li>Users on secondary Google accounts received "Item not found" on Play Store</li>
+              </ul>
+            </div>
+
+            <div class="diff-pane v2">
+              <div class="diff-pane-title">✨ v2 Production Architecture</div>
+              <ul class="diff-list">
+                <li>Public apps separated under "Our Apps on Google Play" with direct 1-tap installs</li>
+                <li>Universal 1-approval rule: One approved email grants access to all testing apps</li>
+                <li>Push notification tap opens interactive <code>BetaTestingAppsSheet</code> popup immediately</li>
+                <li>Prominent English Google Account guidance alert to prevent "Item not found" errors</li>
+              </ul>
+            </div>
+          </div>
+        </div>
 
         <div class="checklist-group">
-          <div class="check-item" data-id="gate-1" data-priority="p0">
+          <div class="check-item completed" data-id="gate-1" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
-                <span class="item-title">Google Play 20-Tester Closed Testing Gate</span>
+                <span class="item-title">App Testing Gate Verification Dialog</span>
                 <div class="item-tags">
                   <span class="tag tag-p0">P0</span>
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Verification screen (<code>testing_gate_screen.dart</code>) guarding app entry during Google Play mandatory closed testing phase.</div>
+              <div class="item-desc">Verifies whether tester is authorized via device UUID and email before permitting access to beta features.</div>
             </div>
           </div>
 
-          <div class="check-item" data-id="gate-2" data-priority="p1">
+          <div class="check-item completed" data-id="gate-2" data-priority="p1">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
@@ -2323,52 +2467,6 @@
             </div>
           </div>
 
-          <!-- Feature Upgrade: More Apps & Closed Testing Access Hub (V2) -->
-          <div style="background: rgba(0, 109, 91, 0.07); border: 1px solid rgba(0, 181, 112, 0.35); border-radius: var(--radius-md); padding: 1.25rem; margin: 1.5rem 0 1rem 0;">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
-              <h3 style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--primary-light); display: flex; align-items: center; gap: 0.5rem; margin: 0;">
-                <span>🔄</span> Feature Upgrade: More Apps & Closed Testing Access Hub (V2 Architecture)
-              </h3>
-              <span class="tag tag-p0">P0 Priority</span>
-            </div>
-            
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 1rem;">
-              <strong>Problem Diagnosis:</strong> Users submitted testing requests that were approved in Google Play Console, but active beta testers failed to increase. Investigation revealed two root causes: (1) In Settings, a top-level "Beta Testing Access" banner misled users into believing <em>all</em> apps required an access request; (2) Tapping the approval push notification only executed <code>debugPrint</code> and opened the default home ledger without any download link or Google account guidance.
-            </p>
-
-            <!-- Before vs After Comparison Grid -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
-              <!-- BEFORE Column -->
-              <div style="background: rgba(239, 68, 68, 0.06); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: var(--radius-sm); padding: 1rem;">
-                <div style="display: flex; align-items: center; gap: 0.4rem; color: #EF4444; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.6rem;">
-                  <span>❌</span> BEFORE (v1 Architecture & Friction Points)
-                </div>
-                <ul style="padding-left: 1.1rem; font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; margin: 0;">
-                  <li style="margin-bottom: 0.5rem;"><strong>Misleading Top Banner:</strong> Prominent "Beta Testing Access" banner sat above all apps in Settings, causing users to believe even public Play Store apps were locked and required access requests.</li>
-                  <li style="margin-bottom: 0.5rem;"><strong>Mixed App Portfolio:</strong> Public and closed testing apps were mixed in one flat list with only a tiny "Beta" pill, confusing casual users.</li>
-                  <li style="margin-bottom: 0.5rem;"><strong>No Notification Click Action:</strong> Tapping the approval push notification executed only <code>debugPrint</code> and opened the Cash Book daily ledger. Zero deep linking or download triggers.</li>
-                  <li style="margin-bottom: 0.5rem;"><strong>No Google Account Guidance:</strong> Users opened Play Store under a different personal Google account and received "Item not found" errors, abandoning installation.</li>
-                  <li><strong>Ambiguous Access Scope:</strong> Testers were uncertain whether access was per-app or portfolio-wide.</li>
-                </ul>
-              </div>
-
-              <!-- AFTER Column -->
-              <div style="background: rgba(0, 181, 112, 0.08); border: 1px solid rgba(0, 181, 112, 0.35); border-radius: var(--radius-sm); padding: 1rem;">
-                <div style="display: flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.6rem;">
-                  <span>✨</span> AFTER (v2 High-Conversion Testing Architecture)
-                </div>
-                <ul style="padding-left: 1.1rem; font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; margin: 0;">
-                  <li style="margin-bottom: 0.5rem;"><strong>Clean Visual Separation:</strong> Public Play Store apps separated under "Our Apps on Google Play" with direct green <code>[Install on Play Store]</code> button. Zero requests, zero barrier.</li>
-                  <li style="margin-bottom: 0.5rem;"><strong>Universal 1-Approval Rule:</strong> Adding the user's email once to Play Console automatically grants universal access to <em>all</em> closed testing apps.</li>
-                  <li style="margin-bottom: 0.5rem;"><strong>Interactive Notification Tap Handler:</strong> Tapping the push notification instantly displays a dedicated <strong>"Beta Testing Hub" Pop-up / Bottom Sheet</strong> directly on top of the app.</li>
-                  <li style="margin-bottom: 0.5rem;"><strong>Prominent Account Guidance Banner:</strong> Highlighted alert inside the popup clearly displays the approved email (<code>user@gmail.com</code>) instructing the user to ensure Google Play Store is switched to this account.</li>
-                  <li><strong>Direct 1-Click Install List:</strong> Modal lists all active testing apps with direct <code>[📥 Install on Play Store]</code> action buttons opening testing opt-in URLs.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- Implementation Roadmap for V2 -->
           <div class="check-item completed" data-id="gate-4" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
@@ -2379,7 +2477,7 @@
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Split <code>MoreAppsListWidget</code> into direct public apps with 1-tap Play Store installs and a dedicated "Beta & Upcoming Apps" section displaying all active testing apps with dynamic buttons (<code>Install</code> for approved, <code>Get Access</code> for new users).</div>
+              <div class="item-desc">Split <code>MoreAppsListWidget</code> into direct public apps with 1-tap Play Store installs and a dedicated "Beta &amp; Upcoming Apps" section displaying all active testing apps with dynamic buttons.</div>
             </div>
           </div>
 
@@ -2393,7 +2491,7 @@
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Create <code>BetaTestingAppsSheet</code> with approved Google account guidance card (Play Store account switch warning), universal access status, and 1-tap install buttons for all testing apps.</div>
+              <div class="item-desc"><code>BetaTestingAppsSheet</code> with approved Google account guidance card, universal access status, and 1-tap install buttons for all testing apps.</div>
             </div>
           </div>
 
@@ -2407,26 +2505,29 @@
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Wire <code>PushNotificationService.onMessageOpenedApp</code> and <code>getInitialMessage()</code> via global <code>navigatorKey</code> to automatically launch <code>BetaTestingAppsSheet</code> on approval notification taps.</div>
+              <div class="item-desc">Wired <code>PushNotificationService.onMessageOpenedApp</code> and <code>getInitialMessage()</code> via global <code>navigatorKey</code> to automatically launch <code>BetaTestingAppsSheet</code> on approval notification taps.</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Module 12: UI/UX, Themes & More Apps -->
+      <!-- Module 12: Material 3 UI, Splash & Utilities -->
       <section class="section-card" id="module-ui-ux" data-module="ui-ux">
         <div class="section-header">
           <div class="section-title-wrap">
             <div class="section-icon">🎨</div>
-            <h2 class="section-title">5.12 Material 3 UI, Dark Mode & Utilities</h2>
+            <h2 class="section-title">Module 12: Material 3 UI, Native Splash & Utilities</h2>
           </div>
           <div class="section-actions">
             <button class="btn btn-secondary btn-copy-section" data-section="module-ui-ux">Copy Section</button>
           </div>
         </div>
+        <p class="module-overview-text">
+          Modern Material 3 theming with Emerald Teal seed, native Android 12+ cold start splash integration, and edge-to-edge transparent navigation.
+        </p>
 
         <div class="checklist-group">
-          <div class="check-item" data-id="ui-1" data-priority="p0">
+          <div class="check-item completed" data-id="ui-1" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
@@ -2440,7 +2541,7 @@
             </div>
           </div>
 
-          <div class="check-item" data-id="ui-2" data-priority="p0">
+          <div class="check-item completed" data-id="ui-2" data-priority="p0">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
@@ -2454,7 +2555,7 @@
             </div>
           </div>
 
-          <div class="check-item" data-id="ui-3" data-priority="p1">
+          <div class="check-item completed" data-id="ui-3" data-priority="p1">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
@@ -2468,7 +2569,7 @@
             </div>
           </div>
 
-          <div class="check-item" data-id="ui-4" data-priority="p1">
+          <div class="check-item completed" data-id="ui-4" data-priority="p1">
             <div class="check-box-custom"></div>
             <div class="item-content">
               <div class="item-header">
@@ -2492,7 +2593,7 @@
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Premium launch screen featuring official app icon (<code>assets/icon.png</code>), breathing pulse animation, 'Cash Book' typography, and tagline to eliminate perceived startup latency.</div>
+              <div class="item-desc">Launch screen featuring official app icon, breathing pulse animation, 'Cash Book' typography, and tagline to eliminate perceived startup latency.</div>
             </div>
           </div>
 
@@ -2506,7 +2607,7 @@
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Sleek linear loading bar with real service initialization progress (0% to 100%), gradient fill, percentage badge, and dynamic status messages replacing spinners across <code>SplashScreen</code> and <code>TestingGateScreen</code>.</div>
+              <div class="item-desc">Sleek linear loading bar with real service initialization progress (0% to 100%), gradient fill, percentage badge, and dynamic status messages.</div>
             </div>
           </div>
 
@@ -2520,7 +2621,7 @@
                   <span class="tag tag-status-done">Implemented</span>
                 </div>
               </div>
-              <div class="item-desc">Eliminates cold-start white flash and square border artifacts: Clean White (<code>#FFFFFF</code>) native background perfectly blends with Cash Book wallet icon, transitioning seamlessly into Flutter's <code>AppLoadingView</code> with zero visual flicker.</div>
+              <div class="item-desc">Clean native background seamlessly transitioning into Flutter's <code>AppLoadingView</code> with zero visual flicker or cold-start white flash.</div>
             </div>
           </div>
         </div>
@@ -2542,8 +2643,8 @@
           <div class="mini-card">
             <div class="mini-card-title">🚀 Performance & Cold Start</div>
             <div class="mini-card-body">
-              • App cold start under 1.2s on mid-tier Android devices.<br>
-              • Background asynchronous initialization of MobileAds.<br>
+              • App cold start under 1.2s on standard Android devices.<br>
+              • Asynchronous background initialization of MobileAds.<br>
               • 60 FPS smooth scrolling on lists with 10,000+ transactions using Hive indexed pagination.
             </div>
           </div>
@@ -2590,35 +2691,35 @@
             <thead>
               <tr>
                 <th>Phase</th>
-                <th>Deliverables</th>
+                <th>Deliverables & Scope</th>
                 <th>Target Timeline</th>
-                <th>Status</th>
+                <th>Release Status</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>v1.0 MVP</strong></td>
-                <td>Single Cash Book, Basic Income/Expense, Balance Cards, Categories, Local Storage.</td>
-                <td>Completed</td>
+                <td>Multi-book ledger, fast cash-in/out form, offline Hive database, and net balance dashboard.</td>
+                <td>Q3 2026</td>
                 <td><span class="tag tag-status-done">Released</span></td>
               </tr>
               <tr>
-                <td><strong>v1.1 (Current)</strong></td>
-                <td>Multi-Book support, Debt Follow-ups with WhatsApp trigger, Pattern/Biometric Lock, AES-256 Drive Backup, PDF/CSV Reports, AdMob Mediation.</td>
-                <td>Current Build 21</td>
-                <td><span class="tag tag-status-done">Production Ready</span></td>
-              </tr>
-              <tr>
-                <td><strong>v1.2 (Next)</strong></td>
-                <td>Automated daily cloud sync, OCR receipt scanning via camera, multi-currency auto conversion, customer balance statements via PDF.</td>
-                <td>Q3 2026</td>
-                <td><span class="tag tag-p1">In Planning</span></td>
-              </tr>
-              <tr>
-                <td><strong>v2.0 (Future)</strong></td>
-                <td>Multi-user shared shop access (Owner/Cashier roles), desktop web dashboard, inventory barcode scanning.</td>
+                <td><strong>v1.1.0 (Build 21)</strong></td>
+                <td>Follow-ups & WhatsApp reminders, Google Drive encrypted backup, and analytics charts.</td>
                 <td>Q4 2026</td>
-                <td><span class="tag tag-p2">Backlog</span></td>
+                <td><span class="tag tag-status-done">Released</span></td>
+              </tr>
+              <tr>
+                <td><strong>v1.1.1 (Build 22)</strong></td>
+                <td>Zero-Lag Filter Engine V2, Testing Gate Hub V2, Android 12+ Native Splash, and App Lock.</td>
+                <td>November 2026</td>
+                <td><span class="tag tag-status-done">Released</span></td>
+              </tr>
+              <tr>
+                <td><strong>v1.1.2 (Build 23)</strong></td>
+                <td>Customizable English WhatsApp Reminder Templates, Dynamic Placeholders ({name}, {amount}, {date}, {book}), and Interstitial Ad Lifecycle Optimization.</td>
+                <td>November 2026</td>
+                <td><span class="tag tag-status-done">Production Ready</span></td>
               </tr>
             </tbody>
           </table>
@@ -2628,157 +2729,155 @@
     </main>
   </div>
 
-  <!-- Toast Notification Container -->
+  <!-- Toast Container -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <!-- Embedded PRD Content & Interactive Logic -->
+  <!-- Client-Side Scripts (Checklist, Filtering, LocalStorage & Markdown Export) -->
   <script>
-    // LocalStorage Key for Checkbox Persistence
-    const STORAGE_KEY = 'cashbook_prd_checklist_state_v1';
-    const THEME_KEY = 'cashbook_prd_theme_mode';
-
-    // State object holding checked IDs
+    const STORAGE_KEY = 'cashbook_prd_checklist_v2';
     let checkedState = {};
 
-    // Initialize Checkbox State
+    // Initialize Checklist
     function initChecklist() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           checkedState = JSON.parse(saved);
-        } else {
-          // Default to checking items marked with 'Implemented' initially
-          document.querySelectorAll('.check-item').forEach(item => {
-            const id = item.dataset.id;
-            const isDone = item.querySelector('.tag-status-done') !== null;
-            if (isDone && id) {
-              checkedState[id] = true;
-            }
-          });
         }
       } catch (e) {
-        console.error("Failed to load checklist state", e);
+        console.warn('LocalStorage error:', e);
       }
-      applyChecklistState();
-      updateProgress();
-    }
 
-    // Apply State to DOM
-    function applyChecklistState() {
-      document.querySelectorAll('.check-item').forEach(item => {
+      const items = document.querySelectorAll('.check-item');
+      items.forEach(item => {
         const id = item.dataset.id;
-        if (checkedState[id]) {
-          item.classList.add('completed');
-        } else {
-          item.classList.remove('completed');
+        
+        // If not in storage, check class completed attribute in HTML
+        if (checkedState[id] === undefined) {
+          checkedState[id] = item.classList.contains('completed');
         }
+
+        // Apply state
+        applyItemState(item, checkedState[id]);
+
+        // Toggle click
+        item.addEventListener('click', (e) => {
+          // If clicked a button or link inside, don't toggle
+          if (e.target.closest('a') || e.target.closest('button')) return;
+          
+          const newState = !checkedState[id];
+          checkedState[id] = newState;
+          applyItemState(item, newState);
+          saveState();
+          updateProgress();
+        });
       });
+
+      updateProgress();
+      setupFilters();
+      setupSearch();
+      setupThemeToggle();
     }
 
-    // Save State
-    function saveChecklistState() {
+    function applyItemState(item, isDone) {
+      if (isDone) {
+        item.classList.add('completed');
+        const statusTag = item.querySelector('.tag-status-done, .tag-status-planned');
+        if (statusTag) {
+          statusTag.className = 'tag tag-status-done';
+          statusTag.textContent = 'Implemented';
+        }
+      } else {
+        item.classList.remove('completed');
+        const statusTag = item.querySelector('.tag-status-done, .tag-status-planned');
+        if (statusTag) {
+          statusTag.className = 'tag tag-status-planned';
+          statusTag.textContent = 'Planned';
+        }
+      }
+    }
+
+    function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedState));
-      } catch (e) {
-        console.error("Failed to save checklist state", e);
-      }
-      updateProgress();
+      } catch (e) {}
     }
 
-    // Toggle Item Check
-    document.querySelectorAll('.check-item').forEach(item => {
-      item.addEventListener('click', (e) => {
-        // Prevent trigger if clicking on external link
-        if (e.target.tagName.toLowerCase() === 'a') return;
-
-        const id = item.dataset.id;
-        checkedState[id] = !checkedState[id];
-        if (checkedState[id]) {
-          item.classList.add('completed');
-        } else {
-          item.classList.remove('completed');
-        }
-        saveChecklistState();
-      });
-    });
-
-    // Update Progress Bars & Counters
+    // Progress Bar Calculation
     function updateProgress() {
       const allItems = document.querySelectorAll('.check-item');
-      const totalCount = allItems.length;
-      let completedCount = 0;
+      const total = allItems.length;
+      let completed = 0;
 
       allItems.forEach(item => {
-        const id = item.dataset.id;
-        if (checkedState[id]) {
-          completedCount++;
-        }
+        if (checkedState[item.dataset.id]) completed++;
       });
 
-      const percentage = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+      const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
       
-      const barInner = document.getElementById('globalProgressBar');
-      const barText = document.getElementById('globalProgressText');
-      if (barInner) barInner.style.width = percentage + '%';
-      if (barText) barText.textContent = `${completedCount} / ${totalCount} (${percentage}%)`;
+      document.getElementById('globalProgressBar').style.width = percent + '%';
+      document.getElementById('globalProgressText').textContent = completed + ' / ' + total + ' (' + percent + '%)';
 
-      // Update sidebar module counts
+      // Update sidebar module chips
       const modules = ['books', 'transactions', 'followups', 'goals', 'analysis', 'reports', 'security', 'backup', 'notifications', 'ads', 'testing-gate', 'ui-ux'];
       modules.forEach(mod => {
-        const chip = document.getElementById(`chip-${mod}`);
-        const modCard = document.querySelector(`.section-card[data-module="${mod}"]`);
-        if (chip && modCard) {
-          const modItems = modCard.querySelectorAll('.check-item');
+        const chip = document.getElementById('chip-' + mod);
+        const section = document.querySelector('.section-card[data-module="' + mod + '"]');
+        if (chip && section) {
+          const modItems = section.querySelectorAll('.check-item');
           let modDone = 0;
-          modItems.forEach(mi => {
-            if (checkedState[mi.dataset.id]) modDone++;
+          modItems.forEach(i => {
+            if (checkedState[i.dataset.id]) modDone++;
           });
-          chip.textContent = `${modDone}/${modItems.length}`;
+          chip.textContent = modDone + '/' + modItems.length;
+          if (modDone === modItems.length && modItems.length > 0) {
+            chip.style.color = 'var(--primary)';
+            chip.style.background = 'var(--primary-glow)';
+          } else {
+            chip.style.color = '';
+            chip.style.background = '';
+          }
         }
       });
     }
 
-    // Reset Checklist
-    document.getElementById('btnResetChecklist').addEventListener('click', () => {
-      if (confirm('Are you sure you want to reset all checkboxes to default?')) {
-        checkedState = {};
-        document.querySelectorAll('.check-item').forEach(item => {
-          const id = item.dataset.id;
-          const isDone = item.querySelector('.tag-status-done') !== null;
-          if (isDone && id) {
-            checkedState[id] = true;
-          }
+    // Filter Tabs
+    function setupFilters() {
+      const tabs = document.querySelectorAll('.filter-tab');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          applySearchAndFilter();
         });
-        saveChecklistState();
-        applyChecklistState();
-        showToast('Checklist reset to default state');
-      }
-    });
+      });
+    }
 
-    // Search and Filter Handling
-    const searchInput = document.getElementById('searchInput');
-    const filterTabs = document.querySelectorAll('.filter-tab');
-    let currentFilter = 'all';
+    // Live Search
+    function setupSearch() {
+      const input = document.getElementById('searchInput');
+      input.addEventListener('input', () => {
+        applySearchAndFilter();
+      });
+    }
 
-    function filterItems() {
-      const query = (searchInput.value || '').toLowerCase().trim();
+    function applySearchAndFilter() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const activeFilter = document.querySelector('.filter-tab.active')?.dataset.filter || 'all';
+      const items = document.querySelectorAll('.check-item');
 
-      document.querySelectorAll('.check-item').forEach(item => {
+      items.forEach(item => {
         const id = item.dataset.id;
-        const isCompleted = !!checkedState[id];
-        const priority = item.dataset.priority || '';
+        const isDone = !!checkedState[id];
+        const priority = item.dataset.priority || 'p1';
         const text = item.textContent.toLowerCase();
 
-        const matchesQuery = !query || text.includes(query);
+        const matchesQuery = query === '' || text.includes(query);
         let matchesFilter = true;
 
-        if (currentFilter === 'pending') {
-          matchesFilter = !isCompleted;
-        } else if (currentFilter === 'completed') {
-          matchesFilter = isCompleted;
-        } else if (currentFilter === 'p0') {
-          matchesFilter = priority === 'p0';
-        }
+        if (activeFilter === 'completed') matchesFilter = isDone;
+        else if (activeFilter === 'pending') matchesFilter = !isDone;
+        else if (activeFilter === 'p0') matchesFilter = priority === 'p0';
 
         if (matchesQuery && matchesFilter) {
           item.style.display = 'flex';
@@ -2788,81 +2887,78 @@
       });
     }
 
-    searchInput.addEventListener('input', filterItems);
-
-    filterTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        filterTabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        currentFilter = tab.dataset.filter;
-        filterItems();
-      });
-    });
-
     // Theme Toggle
-    const themeBtn = document.getElementById('btnThemeToggle');
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem(THEME_KEY, theme);
+    function setupThemeToggle() {
+      const btn = document.getElementById('btnThemeToggle');
+      const root = document.documentElement;
+
+      const savedTheme = localStorage.getItem('cashbook_prd_theme') || 'dark';
+      root.setAttribute('data-theme', savedTheme);
+
+      btn.addEventListener('click', () => {
+        const current = root.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('cashbook_prd_theme', next);
+        showToast('Switched to ' + next + ' theme');
+      });
     }
 
-    const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
-    applyTheme(savedTheme);
-
-    themeBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
-      const next = current === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-      showToast(`Switched to ${next} mode`);
+    // Reset Checklist
+    document.getElementById('btnResetChecklist').addEventListener('click', () => {
+      if (confirm('Are you sure you want to restore default checklist state?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        checkedState = {};
+        document.querySelectorAll('.check-item').forEach(item => {
+          item.classList.add('completed');
+          checkedState[item.dataset.id] = true;
+          applyItemState(item, true);
+        });
+        saveState();
+        updateProgress();
+        showToast('Checklist restored to default state');
+      }
     });
 
-    // Toast Notification Utility
-    function showToast(message) {
+    // Toast Notification
+    function showToast(msg) {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
       toast.className = 'toast';
-      toast.innerHTML = `
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary);"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        <span>${message}</span>
-      `;
+      toast.innerHTML = '<span>✓</span> <span>' + msg + '</span>';
       container.appendChild(toast);
-      setTimeout(() => toast.classList.add('show'), 20);
 
+      setTimeout(() => toast.classList.add('show'), 10);
       setTimeout(() => {
         toast.classList.remove('show');
         setTimeout(() => toast.remove(), 300);
-      }, 2500);
+      }, 3000);
     }
 
-    // Markdown Exporter for Entire PRD
+    // Markdown Exporter for Full PRD
     function generateFullMarkdown() {
-      let md = `# Product Requirement Document (PRD): Cash Book\n\n`;
-      md += `**App Name:** Cash Book - Daily Khata & Financial Ledger\n`;
-      md += `**Version:** 1.1.0 (Build 21)\n`;
-      md += `**Platform:** Flutter 3.8+ (Android, iOS, Web)\n`;
-      md += `**Architecture:** Hive NoSQL Offline-First + Riverpod / Provider\n`;
-      md += `**Generated Date:** ${new Date().toLocaleDateString()}\n\n`;
+      let md = '# Cash Book - Product Requirement Document (PRD)\n';
+      md += '**Version:** v1.1.2 (Build 23)\n';
+      md += '**Date:** November 2026\n\n';
 
-      md += `## 1. Executive Summary\n`;
-      md += `Cash Book is an offline-first financial ledger app designed for small shop owners, freelancers, and individuals. `;
-      md += `It provides seamless income & expense recording, debt (udhaar) recovery with direct WhatsApp reminders, `;
-      md += `monthly financial budgeting, visual charts, and military-grade AES-256 encrypted Google Drive backups.\n\n`;
+      md += '## 1. Executive Summary\n';
+      md += 'Cash Book is an offline-first, lightning-fast personal and small business bookkeeping application built with Flutter.\n\n';
 
-      md += `## 2. Technical Stack\n`;
-      md += `- **Frontend:** Flutter & Dart (Material 3 Teal Seed Theme)\n`;
-      md += `- **State Management:** Provider 6.1.5 + Riverpod 2.6.1\n`;
-      md += `- **Storage:** Hive 2.2.3 (Sub-millisecond NoSQL boxes)\n`;
-      md += `- **Cloud & Backup:** Google Drive AppData via OAuth2 + AES-256 Encryption\n`;
-      md += `- **Security:** Biometrics (local_auth) & Custom Canvas 9-Dot Pattern Lock\n`;
-      md += `- **Monetization:** Google Mobile Ads (AdMob) + Meta Audience Network Mediation\n`;
-      md += `- **Reporting:** PDF (pdf package) + CSV Export + share_plus\n\n`;
+      md += '## 2. Technical Stack\n';
+      md += '- **Frontend:** Flutter 3.29+ & Dart 3.8+ (Material 3 Emerald Theme)\n';
+      md += '- **State Management:** Provider 6.1.5 + Riverpod 2.6.1\n';
+      md += '- **Storage:** Hive 2.2.3 (Sub-millisecond NoSQL boxes)\n';
+      md += '- **Cloud & Backup:** Google Drive AppData via OAuth2 + AES-256 Encryption\n';
+      md += '- **Security:** Biometrics (local_auth), 4-Digit PIN, and Privacy Veil\n';
+      md += '- **Monetization:** Google Mobile Ads (AdMob) + Meta Audience Network Mediation\n';
+      md += '- **Reporting:** PDF + CSV Export\n\n';
 
-      md += `## 3. Product Modules & Checklist Status\n\n`;
+      md += '## 3. Product Modules & Checklist Status\n\n';
 
       const sections = document.querySelectorAll('.section-card[data-module]');
       sections.forEach(sec => {
         const title = sec.querySelector('.section-title').textContent.trim();
-        md += `### ${title}\n\n`;
+        md += '### ' + title + '\n\n';
 
         const items = sec.querySelectorAll('.check-item');
         items.forEach(item => {
@@ -2872,42 +2968,37 @@
           const itemDesc = item.querySelector('.item-desc').textContent.trim();
           const priority = (item.dataset.priority || 'P1').toUpperCase();
 
-          md += `- ${checked} **[${priority}] ${itemTitle}**\n  ${itemDesc}\n`;
+          md += '- ' + checked + ' **[' + priority + '] ' + itemTitle + '**\n  ' + itemDesc + '\n';
         });
-        md += `\n`;
+        md += '\n';
       });
 
-      md += `## 4. Non-Functional Requirements\n`;
-      md += `- **Cold Start:** Under 1.2 seconds on standard Android devices.\n`;
-      md += `- **Offline-First:** All core bookkeeping & reporting functions require zero internet.\n`;
-      md += `- **Security:** Zero plaintext storage in external cloud, local app lock wrapper.\n\n`;
-
-      md += `---\n*Document maintained in root prd.html*\n`;
+      md += '---\n*Document maintained in root prd.html*\n';
       return md;
     }
 
     // Markdown Exporter for Checklist Only
     function generateChecklistMarkdown() {
-      let md = `# Cash Book Feature Checklist Status\n\n`;
+      let md = '# Cash Book Feature Checklist Status\n\n';
       const allItems = document.querySelectorAll('.check-item');
       let done = 0;
       allItems.forEach(i => { if (checkedState[i.dataset.id]) done++; });
       const percent = Math.round((done / allItems.length) * 100);
 
-      md += `**Overall Progress:** ${done}/${allItems.length} (${percent}% Completed)\n\n`;
+      md += '**Overall Progress:** ' + done + '/' + allItems.length + ' (' + percent + '% Completed)\n\n';
 
       const sections = document.querySelectorAll('.section-card[data-module]');
       sections.forEach(sec => {
         const title = sec.querySelector('.section-title').textContent.trim();
-        md += `### ${title}\n`;
+        md += '### ' + title + '\n';
         const items = sec.querySelectorAll('.check-item');
         items.forEach(item => {
           const id = item.dataset.id;
           const checked = checkedState[id] ? '[x]' : '[ ]';
           const itemTitle = item.querySelector('.item-title').textContent.trim();
-          md += `- ${checked} ${itemTitle}\n`;
+          md += '- ' + checked + ' ' + itemTitle + '\n';
         });
-        md += `\n`;
+        md += '\n';
       });
 
       return md;
@@ -2919,7 +3010,6 @@
         await navigator.clipboard.writeText(text);
         showToast(successMessage);
       } catch (err) {
-        // Fallback for older browsers
         const textarea = document.createElement('textarea');
         textarea.value = text;
         document.body.appendChild(textarea);
@@ -2932,13 +3022,11 @@
 
     // Header Copy Buttons
     document.getElementById('btnCopyAll').addEventListener('click', () => {
-      const md = generateFullMarkdown();
-      copyText(md, 'Full PRD copied in Markdown format!');
+      copyText(generateFullMarkdown(), 'Full PRD copied in Markdown format!');
     });
 
     document.getElementById('btnCopyChecklist').addEventListener('click', () => {
-      const md = generateChecklistMarkdown();
-      copyText(md, 'Checklist summary copied to clipboard!');
+      copyText(generateChecklistMarkdown(), 'Checklist summary copied to clipboard!');
     });
 
     // Individual Section Copy Buttons
@@ -2946,7 +3034,7 @@
       btn.addEventListener('click', () => {
         const card = btn.closest('.section-card');
         const title = card.querySelector('.section-title')?.textContent.trim() || 'Section';
-        let content = `## ${title}\n\n`;
+        let content = '## ' + title + '\n\n';
 
         const checkItems = card.querySelectorAll('.check-item');
         if (checkItems.length > 0) {
@@ -2955,14 +3043,13 @@
             const checked = checkedState[id] ? '[x]' : '[ ]';
             const itemTitle = item.querySelector('.item-title').textContent.trim();
             const itemDesc = item.querySelector('.item-desc').textContent.trim();
-            content += `- ${checked} **${itemTitle}**: ${itemDesc}\n`;
+            content += '- ' + checked + ' **' + itemTitle + '**: ' + itemDesc + '\n';
           });
         } else {
-          // Plain text content
           content += card.innerText.replace(/Copy Section/g, '').trim();
         }
 
-        copyText(content, `Copied "${title}" section!`);
+        copyText(content, 'Copied "' + title + '" section!');
       });
     });
 
@@ -2973,4 +3060,3 @@
   </script>
 </body>
 </html>
-
