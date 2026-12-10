@@ -5,6 +5,7 @@ import 'package:provider/provider.dart' as provider_pkg;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:more_apps_sdk/more_apps_sdk.dart';
 import 'firebase_options.dart';
 
 import 'features/app_config/presentation/screens/testing_gate_screen.dart';
@@ -22,6 +23,12 @@ import 'theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  MoreAppsSdk.initSimple(
+    baseUrl: 'https://feedbacksupport.vercel.app/api/v1',
+    appId: 'cashbook',
+    primaryColor: AppTheme.primarySeedColor,
+  );
+  unawaited(MoreAppsSdk.trackAppOpen());
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
@@ -53,8 +60,32 @@ Future<void> _initMobileAds() async {
 }
 
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && MoreAppsSdk.isInitialized) {
+      unawaited(MoreAppsSdk.trackAppOpen());
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

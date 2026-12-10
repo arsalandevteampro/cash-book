@@ -21,6 +21,9 @@ import '../services/google_drive_service.dart';
 import '../core/constants.dart';
 import '../utils/transaction_filters.dart';
 import 'package:intl/intl.dart';
+import 'package:more_apps_sdk/more_apps_sdk.dart';
+import '../services/app_update_service.dart';
+import '../widgets/whats_new_dialog.dart';
 import '../widgets/rating_dialog.dart';
 import '../services/rating_service.dart';
 import '../ads/banner_ad_widget.dart';
@@ -48,6 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
   late final StreamSubscription<List<ConnectivityResult>> _connectivitySubscription;
   bool _isAutoBackingUp = false;
   bool _isBalanceVisible = true;
+  int _unseenMoreApps = 0;
 
   @override
   void initState() {
@@ -56,13 +60,15 @@ class _HomeScreenState extends State<HomeScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Provider.of<TransactionService>(context, listen: false).addListener(_onTransactionChanged);
       _checkAutoBackup();
-      _checkRatingPrompt();
+      _refreshUnseenMoreApps();
+      unawaited(_runStartupPrompts());
       _trackTransactionsForRating();
     });
 
     _connectivitySubscription = Connectivity().onConnectivityChanged.listen((List<ConnectivityResult> results) {
       if (results.contains(ConnectivityResult.wifi) || results.contains(ConnectivityResult.mobile)) {
         _checkAutoBackup();
+        _refreshUnseenMoreApps();
       }
     });
   }
@@ -80,6 +86,35 @@ class _HomeScreenState extends State<HomeScreen> {
     final count =
         Provider.of<TransactionService>(context, listen: false).transactions.length;
     RatingService.trackTransactionAdded(count);
+  }
+
+  Future<void> _refreshUnseenMoreApps() async {
+    if (!MoreAppsSdk.isInitialized) return;
+    try {
+      final count = await MoreAppsSdk.getUnseenCount();
+      if (mounted && count != _unseenMoreApps) {
+        setState(() => _unseenMoreApps = count);
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _openMoreAppsFromHome() async {
+    if (!MoreAppsSdk.isInitialized || !mounted) return;
+    await MoreAppsSdk.openMoreApps(context);
+    await _refreshUnseenMoreApps();
+  }
+
+  Future<void> _runStartupPrompts() async {
+    final updatePrompted = await AppUpdateService.checkForUpdate(context);
+    if (updatePrompted || !mounted) return;
+
+    final whatsNewShown = await maybeShowWhatsNewDialog(
+      context,
+      onExploreMoreApps: _openMoreAppsFromHome,
+    );
+    if (whatsNewShown || !mounted) return;
+
+    await _checkRatingPrompt();
   }
 
   Future<void> _checkRatingPrompt() async {
@@ -348,11 +383,24 @@ class _HomeScreenState extends State<HomeScreen> {
             tooltip: 'Analysis',
           ),
           IconButton(
-            icon: const Icon(Icons.settings_rounded, color: Color(0xFF006D5B)),
-            onPressed: () {
-              Navigator.of(context).push(
+            icon: Badge(
+              isLabelVisible: _unseenMoreApps > 0,
+              backgroundColor: const Color(0xFFFF5252),
+              label: Text(
+                _unseenMoreApps > 9 ? '9+' : '$_unseenMoreApps',
+                style: const TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+              child: const Icon(Icons.settings_rounded, color: Color(0xFF006D5B)),
+            ),
+            onPressed: () async {
+              await Navigator.of(context).push(
                 MaterialPageRoute(builder: (ctx) => const SettingsScreen()),
               );
+              await _refreshUnseenMoreApps();
             },
             tooltip: 'Settings',
           ),

@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
+import 'package:more_apps_sdk/more_apps_sdk.dart';
 
 import '../services/settings_service.dart';
 import '../services/app_lock_service.dart';
 import 'backup_settings_screen.dart';
 import 'app_lock_screen.dart';
 import 'whatsapp_template_settings_screen.dart';
-import '../features/more_apps/presentation/widgets/more_apps_list_widget.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -17,6 +17,21 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
+  int _unseenMoreApps = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshUnseenMoreApps();
+  }
+
+  Future<void> _refreshUnseenMoreApps() async {
+    if (!MoreAppsSdk.isInitialized) return;
+    final count = await MoreAppsSdk.getUnseenCount();
+    if (mounted) {
+      setState(() => _unseenMoreApps = count);
+    }
+  }
   @override
   Widget build(BuildContext context) {
     final settingsService = Provider.of<SettingsService>(context);
@@ -90,20 +105,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             _buildSecuritySetting(context),
             const SizedBox(height: 20),
             _buildWhatsAppReminderSetting(context),
-
-            const SizedBox(height: 24),
-            const Divider(),
-            const SizedBox(height: 16),
-
-            Text(
-              'More Apps',
-              style: textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-            ),
-            const SizedBox(height: 12),
-            const MoreAppsListWidget(),
+            const SizedBox(height: 20),
+            _buildDynamicMoreAppsSetting(context),
 
             const SizedBox(height: 20),
             const Divider(),
@@ -114,7 +117,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               builder: (context, snapshot) {
                 final version = snapshot.data != null
                     ? 'Version ${snapshot.data!.version} (${snapshot.data!.buildNumber})'
-                    : 'Version 1.1.2';
+                    : 'Version 1.1.3';
 
                 return ListTile(
                   contentPadding: EdgeInsets.zero,
@@ -136,7 +139,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     showAboutDialog(
                       context: context,
                       applicationName: 'Cash Book',
-                      applicationVersion: snapshot.data?.version ?? '1.1.2',
+                      applicationVersion: snapshot.data?.version ?? '1.1.3',
                       applicationLegalese: '© 2024 Your Company',
                       children: <Widget>[
                         const SizedBox(height: 15),
@@ -676,6 +679,67 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         );
       },
+    );
+  }
+
+  Widget _buildDynamicMoreAppsSetting(BuildContext context) {
+    final theme = Theme.of(context);
+    final primaryColor = theme.colorScheme.primary;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Discover', style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: primaryColor.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(
+              Icons.apps_rounded,
+              color: primaryColor,
+              size: 20,
+            ),
+          ),
+          title: const Text('Explore More Apps'),
+          subtitle: const Text('Discover our other useful apps & early access'),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (_unseenMoreApps > 0) ...[
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: primaryColor,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    _unseenMoreApps == 1 ? 'NEW' : '$_unseenMoreApps NEW',
+                    style: const TextStyle(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 6),
+              ],
+              const Icon(Icons.chevron_right_rounded),
+            ],
+          ),
+          onTap: () async {
+            if (!MoreAppsSdk.isInitialized) return;
+            await MoreAppsSdk.openMoreApps(context);
+            await _refreshUnseenMoreApps();
+          },
+        ),
+      ],
     );
   }
 
