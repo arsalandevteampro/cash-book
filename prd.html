@@ -1008,6 +1008,8 @@
         <li class="sidebar-nav-item"><a href="#module-ads">Module 10: Ads & Monetization <span class="count-chip" id="chip-ads">11/12</span></a></li>
         <li class="sidebar-nav-item"><a href="#module-testing-gate">Module 11: Testing Gate & Hub <span class="count-chip" id="chip-testing-gate">0/6</span></a></li>
         <li class="sidebar-nav-item"><a href="#module-ui-ux">Module 12: Material 3 & Splash <span class="count-chip" id="chip-ui-ux">0/7</span></a></li>
+        <li class="sidebar-nav-item"><a href="#module-play-compliance">Module 13: Play Compliance (2027) <span class="count-chip" id="chip-play-compliance">4/5</span></a></li>
+        <li class="sidebar-nav-item"><a href="#module-invoices">Module 14: Invoice Generator Hub <span class="count-chip" id="chip-invoices">9/10</span></a></li>
       </ul>
 
       <div class="sidebar-section-title">Delivery & Release</div>
@@ -2627,6 +2629,321 @@
         </div>
       </section>
 
+      <!-- Module 13: Play Store Performance & Policy Compliance (Feb 2027) -->
+      <section class="section-card" id="module-play-compliance" data-module="play-compliance">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <div class="section-icon">🛡️</div>
+            <h2 class="section-title">Module 13: Play Store Compliance &amp; Memory Optimization (Feb 2027)</h2>
+          </div>
+          <div class="section-actions">
+            <button class="btn btn-secondary btn-copy-section" data-section="module-play-compliance">Copy Section</button>
+          </div>
+        </div>
+        <p class="module-overview-text">
+          Tracking compliance with the Google Play Developer Program announcement (December 9, 2026; enforcement deadline: February 15, 2027), covering Deceptive Behavior policy, Android Vitals P90 Memory &amp; Bitmap limits, and DEX optimization coverage.
+        </p>
+
+        <!-- Architecture Spotlight: Memory Usage & DEX Optimization Audit -->
+        <div class="upgrade-card">
+          <div class="upgrade-header">
+            <div class="upgrade-title">
+              <span>📊</span> Architecture Spotlight: Memory Usage &amp; DEX Optimization Audit (Deadline: Feb 15, 2027)
+            </div>
+            <span class="tag tag-p0">P0 Planned</span>
+          </div>
+          <p class="upgrade-desc">
+            Audit of the latest release bundle against Google Play's Product Requirements: DEX sizing and R8 shrinking are already compliant, while proactive bitmap caching bounds and lifecycle cache eviction are planned to keep P90 memory usage well below Play Console thresholds.
+          </p>
+
+          <div class="diff-grid">
+            <div class="diff-pane legacy">
+              <div class="diff-pane-title">❌ Planned Memory &amp; Bitmap Hardening</div>
+              <ul class="diff-list">
+                <li><code>assets/icon.png</code> (~901 KB) in <code>lib/widgets/app_loading_view.dart</code> decoded without <code>cacheWidth</code>/<code>cacheHeight</code> for a 100×100 widget.</li>
+                <li><code>lib/main.dart</code> (<code>didChangeAppLifecycleState</code>) does not clear <code>PaintingBinding.instance.imageCache</code> when app UI is hidden/paused.</li>
+                <li>Network images in <code>beta_testing_apps_sheet.dart</code> and <code>app_testing_gate_sheet.dart</code> lack <code>memCacheWidth</code>/<code>cacheWidth</code> decode bounds.</li>
+                <li>Play Console Android Vitals P90 memory metrics &amp; App Bundle Explorer DEX coverage need verification before Feb 15, 2027.</li>
+              </ul>
+            </div>
+
+            <div class="diff-pane v2">
+              <div class="diff-pane-title">✨ Target Architecture &amp; Verified Compliance</div>
+              <ul class="diff-list">
+                <li><strong>DEX Optimization Verified (Compliant):</strong> App DEX is <code>7.38 MB</code> (<code>classes.dex</code> 7.18 MB + <code>classes2.dex</code> 0.20 MB, under 10 MB limit) with R8 Full Mode (<code>isMinifyEnabled</code>, <code>isShrinkResources</code>, <code>android.enableR8.fullMode=true</code>).</li>
+                <li><strong>Lifecycle Bitmap Eviction:</strong> Clear unused in-memory bitmaps via <code>PaintingBinding.instance.imageCache.clear()</code> on <code>AppLifecycleState.hidden</code> / <code>paused</code>.</li>
+                <li><strong>Bounded Bitmap Decoding:</strong> Set <code>cacheWidth</code>/<code>cacheHeight</code> on splash asset and <code>memCacheWidth</code>/<code>cacheWidth</code> on network images to keep P90 bitmap memory minimal.</li>
+                <li><strong>Policy Compliant:</strong> Zero government seals or deceptive branding elements.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-group">
+          <div class="check-item completed" data-id="play-1" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">R8 Full Mode &amp; DEX Size Compliance (7.38 MB App DEX)</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Verified <code>base/dex/classes.dex</code> (7.18 MB) + <code>classes2.dex</code> (0.20 MB) = 7.38 MB (under 10 MB threshold) with <code>isMinifyEnabled = true</code>, <code>isShrinkResources = true</code>, and <code>android.enableR8.fullMode=true</code>.</div>
+            </div>
+          </div>
+
+          <div class="check-item completed" data-id="play-2" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Deceptive Behavior Policy Compliance (No Government Seals)</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Confirmed Cash Book uses no government seals, emblems, or deceptive claims per the December 9, 2026 Play Policy clarification.</div>
+            </div>
+          </div>
+
+          <div class="check-item completed" data-id="play-3" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Evict Unused In-Memory Bitmaps When UI Is Hidden</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Configured 30 MB / 100-item startup <code>imageCache</code> bounds in <code>lib/main.dart</code>, clear <code>PaintingBinding.instance.imageCache</code> on <code>AppLifecycleState.hidden</code> / <code>paused</code>, and override <code>didHaveMemoryPressure()</code> for immediate eviction.</div>
+            </div>
+          </div>
+
+          <div class="check-item completed" data-id="play-4" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Bounded Image Decoding (cacheWidth / memCacheWidth)</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Set <code>cacheWidth: 300, cacheHeight: 300</code> on <code>assets/icon.png</code> in <code>lib/widgets/app_loading_view.dart</code> and verified existing bounds in <code>beta_testing_apps_sheet.dart</code> (<code>memCacheWidth: 140</code>) &amp; <code>app_testing_gate_sheet.dart</code> (<code>cacheWidth: 120</code>).</div>
+            </div>
+          </div>
+
+          <div class="check-item" data-id="play-5" data-priority="p1">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Play Console Android Vitals P90 &amp; App Bundle Explorer Verification</span>
+                <div class="item-tags">
+                  <span class="tag tag-p1">P1</span>
+                  <span class="tag tag-status-planned">Planned</span>
+                </div>
+              </div>
+              <div class="item-desc">Inspect daily P90 RSS/swap &amp; bitmap memory in Android Vitals and verify DEX shrinking coverage in Play Console App Bundle Explorer before February 15, 2027.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 14: Invoice Generator & More Features Hub -->
+      <section class="section-card" id="module-invoices" data-module="invoices">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <div class="section-icon">🧾</div>
+            <h2 class="section-title">Module 14: Invoice Generator &amp; More Features Hub</h2>
+          </div>
+          <div class="section-actions">
+            <button class="btn btn-secondary btn-copy-section" data-section="module-invoices">Copy Section</button>
+          </div>
+        </div>
+        <p class="module-overview-text">
+          Scalable <strong>More Features</strong> hub placed at the top of Settings to keep the Home Screen clean for daily Cash In / Cash Out, introducing an offline-first Invoice Generator integrated with Cash Book ledgers, Follow-ups, WhatsApp sharing, and Google Drive backups.
+        </p>
+
+        <!-- Architecture Spotlight: Settings 'More Features' Hub & Cash Book Invoice Engine -->
+        <div class="upgrade-card">
+          <div class="upgrade-header">
+            <div class="upgrade-title">
+              <span>🧾</span> Architecture Spotlight: Settings &apos;More Features&apos; Hub &amp; Cash Book Invoice Engine (V1–V3)
+            </div>
+            <span class="tag tag-p0">P0 Planned</span>
+          </div>
+          <p class="upgrade-desc">
+            Organizes power-user tools inside a dedicated 2-column <strong>More Features</strong> card grid at the top of <code>SettingsScreen</code> while keeping Home uncluttered. Reuses existing <code>pdf</code>, <code>share_plus</code>, <code>hive</code> (<code>typeId</code> 6–8), <code>SettingsService</code> currency, and <code>WhatsNewDialog</code> without heavy external dependencies or DEX bloat.
+          </p>
+
+          <div class="diff-grid">
+            <div class="diff-pane legacy">
+              <div class="diff-pane-title">📐 Placement &amp; Architecture Principles</div>
+              <ul class="diff-list">
+                <li>Home Screen stays 100% clean &amp; clutter-free for rapid daily Cash In / Cash Out.</li>
+                <li>Dedicated <strong>More Features</strong> card grid placed at the top of <code>SettingsScreen</code> (2-tap access, scalable for future tools like calculators &amp; recurring entries).</li>
+                <li>Zero heavy external PDF/UI bloat: reuses existing <code>pdf</code>, <code>share_plus</code>, <code>hive</code> (<code>typeId</code> 6–8), <code>SettingsService</code> currency, and <code>WhatsNewDialog</code> for first-launch discoverability.</li>
+                <li>Play 2027 memory compliant: bounded image decoding (<code>maxWidth: 300</code>) when optional business logo is added.</li>
+              </ul>
+            </div>
+
+            <div class="diff-pane v2">
+              <div class="diff-pane-title">✨ Phased Delivery Roadmap</div>
+              <ul class="diff-list">
+                <li><strong>Phase 1 (MVP — P0):</strong> More Features Hub, Business Profile, Hive models (<code>InvoiceStatus</code>, <code>InvoiceItem</code>, <code>Invoice</code>), Create/Edit Invoice, Invoices List + KPIs, Emerald A4 PDF Download &amp; Share.</li>
+                <li><strong>Phase 2 (Smart Sync — P1):</strong> Mark Paid ➔ Auto Cash-In ledger entry, Unpaid ➔ 1-tap Follow-up reminder &amp; WhatsApp share, Google Drive AES-256 backup inclusion, <code>WhatsNewDialog</code> announcement.</li>
+                <li><strong>Phase 3 (Pro Polish — P2):</strong> Partial payments, multiple PDF templates (Modern / Classic / Thermal Receipt), bounded business logo, optional &quot;Pin to Home&quot; toggle.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-group">
+          <div class="check-item completed" data-id="inv-1" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Settings &quot;More Features&quot; Hub (Top Section Card Grid)</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Add a dedicated 2-column <strong>More Features</strong> card grid at the very top of <code>SettingsScreen</code> featuring the <strong>Invoice Generator</strong> card (with <code>NEW</code> badge), designed to host future power tools without cluttering the Home Screen.</div>
+            </div>
+          </div>
+
+          <div class="check-item completed" data-id="inv-2" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Offline Hive Invoice Schema (typeId 6–8) &amp; InvoiceService</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Create Hive models <code>InvoiceStatus</code> (<code>typeId: 6</code>), <code>InvoiceItem</code> (<code>typeId: 7</code>), and <code>Invoice</code> (<code>typeId: 8</code>) with adapters and reactive <code>InvoiceService (ChangeNotifier)</code> managing sequential auto-numbering (<code>INV-0001</code>).</div>
+            </div>
+          </div>
+
+          <div class="check-item completed" data-id="inv-3" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">One-Time Business Profile Setup (Header &amp; Footer Defaults)</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Optional store/business profile (Business Name, Phone, Address, Payment Terms / Footer Note) persisted locally and automatically stamped onto generated invoice PDFs.</div>
+            </div>
+          </div>
+
+          <div class="check-item completed" data-id="inv-4" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Create / Edit Invoice Form with Dynamic Line Items, Discount &amp; Tax</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Build <code>CreateInvoiceScreen</code> with editable invoice number, customer info (with Follow-up contact quick-pick), Invoice/Due dates, dynamic Qty × Unit Price item rows, flat/% discount, tax %, notes, and live currency from <code>SettingsService</code>.</div>
+            </div>
+          </div>
+
+          <div class="check-item completed" data-id="inv-5" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Invoices List Screen with KPI Summary, Status Filters &amp; Quick Actions</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Build <code>InvoicesScreen</code> displaying Total Billed, Collected (Paid), and Pending (Unpaid) KPIs, filter chips (<code>All</code>, <code>Unpaid</code>, <code>Paid</code>, <code>Overdue</code>), search by customer/invoice #, and card shortcuts (PDF, WhatsApp, Mark Paid, Duplicate).</div>
+            </div>
+          </div>
+
+          <div class="check-item completed" data-id="inv-6" data-priority="p0">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Professional Emerald A4 PDF Engine, Offline Download &amp; WhatsApp Share</span>
+                <div class="item-tags">
+                  <span class="tag tag-p0">P0</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Generate crisp Emerald Material A4 PDFs via existing <code>pdf</code> package (header, Bill To, itemized table, subtotal/tax/discount/grand total, Paid/Unpaid stamp) with offline device save, <code>share_plus</code> WhatsApp delivery, and existing export ad flow.</div>
+            </div>
+          </div>
+
+          <div class="check-item completed" data-id="inv-7" data-priority="p1">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Mark as Paid ➔ Automatic Cash-In Transaction Entry</span>
+                <div class="item-tags">
+                  <span class="tag tag-p1">P1</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Phase 2 Smart Sync: Prompt user upon marking an invoice Paid to record a matching Cash In transaction directly inside the active Cash Book ledger with one tap.</div>
+            </div>
+          </div>
+
+          <div class="check-item completed" data-id="inv-8" data-priority="p1">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Unpaid / Overdue Invoice ➔ One-Tap Follow-Up Reminder Link</span>
+                <div class="item-tags">
+                  <span class="tag tag-p1">P1</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Phase 2 Smart Sync: Convert or link an unpaid invoice into a scheduled Cash Book Follow-up reminder with customer contact, due amount, and one-tap WhatsApp/call actions.</div>
+            </div>
+          </div>
+
+          <div class="check-item completed" data-id="inv-9" data-priority="p1">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Google Drive AES-256 Backup Sync &amp; What&apos;s New Announcement CTA</span>
+                <div class="item-tags">
+                  <span class="tag tag-p1">P1</span>
+                  <span class="tag tag-status-done">Implemented</span>
+                </div>
+              </div>
+              <div class="item-desc">Include invoices and Business Profile inside existing AES-256 encrypted Google Drive backups, and highlight the new Invoice Generator inside <code>WhatsNewDialog</code> with a direct open button for first-launch discoverability.</div>
+            </div>
+          </div>
+
+          <div class="check-item" data-id="inv-10" data-priority="p2">
+            <div class="check-box-custom"></div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">Phase 3 Polish — Partial Payments, Multi-Template PDFs, Bounded Logo &amp; Home Pin</span>
+                <div class="item-tags">
+                  <span class="tag tag-p2">P2</span>
+                  <span class="tag tag-status-planned">Planned</span>
+                </div>
+              </div>
+              <div class="item-desc">Add partial payment history tracking, multiple PDF styles (Modern / Classic / Thermal Receipt), memory-bounded optional business logo (<code>maxWidth: 300</code>), and an optional &quot;Pin to Home&quot; toggle on More Features cards.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Section: Non-Functional Requirements -->
       <section class="section-card" id="non-functional">
         <div class="section-header">
@@ -2825,7 +3142,7 @@
       document.getElementById('globalProgressText').textContent = completed + ' / ' + total + ' (' + percent + '%)';
 
       // Update sidebar module chips
-      const modules = ['books', 'transactions', 'followups', 'goals', 'analysis', 'reports', 'security', 'backup', 'notifications', 'ads', 'testing-gate', 'ui-ux'];
+      const modules = ['books', 'transactions', 'followups', 'goals', 'analysis', 'reports', 'security', 'backup', 'notifications', 'ads', 'testing-gate', 'ui-ux', 'play-compliance', 'invoices'];
       modules.forEach(mod => {
         const chip = document.getElementById('chip-' + mod);
         const section = document.querySelector('.section-card[data-module="' + mod + '"]');

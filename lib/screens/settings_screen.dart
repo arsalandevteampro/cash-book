@@ -7,6 +7,7 @@ import '../services/settings_service.dart';
 import '../services/app_lock_service.dart';
 import 'backup_settings_screen.dart';
 import 'app_lock_screen.dart';
+import 'invoices_screen.dart';
 import 'whatsapp_template_settings_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -86,6 +87,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
           child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            _buildMoreFeaturesHub(context),
+            const SizedBox(height: 16),
+            const Divider(),
+            const SizedBox(height: 12),
+
             Text(
               'General Settings',
               style: textTheme.titleMedium?.copyWith(
@@ -117,7 +123,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               builder: (context, snapshot) {
                 final version = snapshot.data != null
                     ? 'Version ${snapshot.data!.version} (${snapshot.data!.buildNumber})'
-                    : 'Version 1.1.3';
+                    : 'Version 1.1.4';
 
                 return ListTile(
                   contentPadding: EdgeInsets.zero,
@@ -139,8 +145,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     showAboutDialog(
                       context: context,
                       applicationName: 'Cash Book',
-                      applicationVersion: snapshot.data?.version ?? '1.1.3',
-                      applicationLegalese: '© 2024 Your Company',
+                      applicationVersion: snapshot.data?.version ?? '1.1.4',
+                      applicationLegalese: '© 2026 ASTech',
                       children: <Widget>[
                         const SizedBox(height: 15),
                         const Text(
@@ -776,6 +782,182 @@ class _SettingsScreenState extends State<SettingsScreen> {
           },
         ),
       ],
+    );
+  }
+
+  Widget _buildMoreFeaturesHub(BuildContext context) {
+    final theme = Theme.of(context);
+    final primary = theme.colorScheme.primary;
+
+    final entries = <_MoreFeatureEntry>[
+      _MoreFeatureEntry(
+        title: 'Invoice Generator',
+        subtitle: 'Create, download & share PDF invoices',
+        icon: Icons.receipt_long_rounded,
+        badge: 'NEW',
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (context) => const InvoicesScreen(),
+            ),
+          );
+        },
+      ),
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text(
+              'More Features',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.bold,
+                color: primary,
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              'Business Tools',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        if (entries.length == 1)
+          _MoreFeatureCard(entry: entries.first)
+        else
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: entries.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+              childAspectRatio: 1.55,
+            ),
+            itemBuilder: (_, index) => _MoreFeatureCard(entry: entries[index]),
+          ),
+      ],
+    );
+  }
+}
+
+class _MoreFeatureEntry {
+  final String title;
+  final String subtitle;
+  final IconData icon;
+  final String? badge;
+  final VoidCallback onTap;
+
+  const _MoreFeatureEntry({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    this.badge,
+    required this.onTap,
+  });
+}
+
+class _MoreFeatureCard extends StatelessWidget {
+  final _MoreFeatureEntry entry;
+
+  const _MoreFeatureCard({required this.entry});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    const emerald = Color(0xFF006D5B);
+
+    return Material(
+      color: isDark
+          ? theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.4)
+          : emerald.withValues(alpha: 0.05),
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        onTap: entry.onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: emerald.withValues(alpha: 0.22),
+            ),
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(11),
+                decoration: BoxDecoration(
+                  color: emerald.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(entry.icon, color: emerald, size: 24),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            entry.title,
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        if (entry.badge != null) ...[
+                          const SizedBox(width: 8),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 7,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: emerald,
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: Text(
+                              entry.badge!,
+                              style: const TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      entry.subtitle,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 6),
+              const Icon(Icons.chevron_right_rounded),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

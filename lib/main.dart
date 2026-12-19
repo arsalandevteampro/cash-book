@@ -14,6 +14,7 @@ import 'services/transaction_service.dart';
 import 'services/settings_service.dart';
 import 'services/goals_service.dart';
 import 'services/follow_up_service.dart';
+import 'services/invoice_service.dart';
 import 'services/app_lock_service.dart';
 import 'services/database_service.dart';
 import 'services/notification_service.dart';
@@ -23,6 +24,8 @@ import 'theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  PaintingBinding.instance.imageCache.maximumSize = 100;
+  PaintingBinding.instance.imageCache.maximumSizeBytes = 30 << 20; // 30 MB
   MoreAppsSdk.initSimple(
     baseUrl: 'https://feedbacksupport.vercel.app/api/v1',
     appId: 'cashbook',
@@ -82,9 +85,17 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && MoreAppsSdk.isInitialized) {
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
+      PaintingBinding.instance.imageCache.clear();
+    } else if (state == AppLifecycleState.resumed && MoreAppsSdk.isInitialized) {
       unawaited(MoreAppsSdk.trackAppOpen());
     }
+  }
+
+  @override
+  void didHaveMemoryPressure() {
+    PaintingBinding.instance.imageCache.clear();
+    PaintingBinding.instance.imageCache.clearLiveImages();
   }
 
   @override
@@ -95,6 +106,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         provider_pkg.ChangeNotifierProvider(create: (ctx) => SettingsService()),
         provider_pkg.ChangeNotifierProvider(create: (ctx) => GoalsService()),
         provider_pkg.ChangeNotifierProvider(create: (ctx) => FollowUpService()),
+        provider_pkg.ChangeNotifierProvider(create: (ctx) => InvoiceService()),
         provider_pkg.ChangeNotifierProvider(create: (ctx) => AppLockService()),
       ],
       child: provider_pkg.Consumer<SettingsService>(

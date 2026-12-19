@@ -97,6 +97,8 @@ class _AppLoadingViewState extends State<AppLoadingView>
                                 'assets/icon.png',
                                 width: 100,
                                 height: 100,
+                                cacheWidth: 300,
+                                cacheHeight: 300,
                                 fit: BoxFit.cover,
                                 errorBuilder: (context, error, stackTrace) {
                                   return Container(
@@ -304,7 +306,7 @@ class _AppLoadingViewState extends State<AppLoadingView>
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'v1.1.3',
+                    'v1.1.4',
                     style: GoogleFonts.outfit(
                       fontSize: 10,
                       fontWeight: FontWeight.w500,

@@ -39,4 +39,13 @@ class AdConfig {
   static String get androidFollowUpInterstitialAdUnitId {
     return useTestAds ? androidTestInterstitialId : androidProductionFollowUpInterstitialId;
   }
+
+  /// Real Android Production Invoice Interstitial Ad Unit ID (Invoice PDF Download & Share)
+  static const String androidProductionInvoiceInterstitialId =
+      'ca-app-pub-7531348818625320/7850958757';
+
+  /// Returns the active Android Invoice Interstitial Ad Unit ID based on [useTestAds] flag
+  static String get androidInvoiceInterstitialAdUnitId {
+    return useTestAds ? androidTestInterstitialId : androidProductionInvoiceInterstitialId;
+  }
 }

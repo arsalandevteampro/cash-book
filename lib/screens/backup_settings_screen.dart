@@ -8,6 +8,7 @@ import 'package:myapp/services/settings_service.dart';
 import 'package:myapp/services/transaction_service.dart';
 import 'package:myapp/services/goals_service.dart';
 import 'package:myapp/services/follow_up_service.dart';
+import 'package:myapp/services/invoice_service.dart';
 
 class BackupSettingsScreen extends StatefulWidget {
   const BackupSettingsScreen({super.key});
@@ -412,6 +413,8 @@ class _BackupSettingsScreenState extends State<BackupSettingsScreen> {
           await Provider.of<GoalsService>(context, listen: false).initialize();
           if (!mounted) return;
           await Provider.of<FollowUpService>(context, listen: false).loadFollowUps();
+          if (!mounted) return;
+          await Provider.of<InvoiceService>(context, listen: false).loadInvoices();
           if (!mounted) return;
 
           final count = result.transactionCount;

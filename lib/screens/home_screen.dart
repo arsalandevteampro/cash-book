@@ -29,6 +29,7 @@ import '../services/rating_service.dart';
 import '../ads/banner_ad_widget.dart';
 import '../services/follow_up_service.dart';
 import 'follow_ups_screen.dart';
+import 'invoices_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -104,6 +105,13 @@ class _HomeScreenState extends State<HomeScreen> {
     await _refreshUnseenMoreApps();
   }
 
+  Future<void> _openInvoicesFromHome() async {
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const InvoicesScreen()),
+    );
+  }
+
   Future<void> _runStartupPrompts() async {
     final updatePrompted = await AppUpdateService.checkForUpdate(context);
     if (updatePrompted || !mounted) return;
@@ -111,6 +119,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final whatsNewShown = await maybeShowWhatsNewDialog(
       context,
       onExploreMoreApps: _openMoreAppsFromHome,
+      onOpenInvoices: _openInvoicesFromHome,
     );
     if (whatsNewShown || !mounted) return;
 

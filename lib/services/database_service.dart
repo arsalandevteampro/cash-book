@@ -3,12 +3,14 @@ import 'package:flutter/foundation.dart';
 import '../models/transaction.dart';
 import '../models/financial_goals.dart';
 import '../models/follow_up.dart';
+import '../models/invoice.dart';
 
 class DatabaseService {
   static const String _transactionsBoxPrefix = 'transactions_';
   static const String _settingsBoxName = 'settings';
   static const String _goalsBoxName = 'goals';
   static const String _followUpsBoxName = 'follow_ups';
+  static const String _invoicesBoxName = 'invoices';
   static const String _preferencesKey = 'preferences';
   static const String _booksKey = 'books';
   static const String _currentBookIdKey = 'currentBookId';
@@ -20,6 +22,7 @@ class DatabaseService {
   static Box<Map>? _settingsBox;
   static Box<FinancialGoals>? _goalsBox;
   static Box<FollowUp>? _followUpsBox;
+  static Box<Invoice>? _invoicesBox;
 
   // Initialize Hive and open boxes
   static Future<void> initialize() async {
@@ -37,11 +40,15 @@ class DatabaseService {
       Hive.registerAdapter(FinancialGoalsAdapter());
       Hive.registerAdapter(FollowUpAdapter());
       Hive.registerAdapter(FollowUpTypeAdapter());
+      Hive.registerAdapter(InvoiceStatusAdapter());
+      Hive.registerAdapter(InvoiceItemAdapter());
+      Hive.registerAdapter(InvoiceAdapter());
 
       // Open main boxes
       _settingsBox = await Hive.openBox<Map>(_settingsBoxName);
       _goalsBox = await Hive.openBox<FinancialGoals>(_goalsBoxName);
       _followUpsBox = await Hive.openBox<FollowUp>(_followUpsBoxName);
+      _invoicesBox = await Hive.openBox<Invoice>(_invoicesBoxName);
 
       // Initialize default settings if not exists
       await _initializeDefaultSettings();
@@ -520,6 +527,31 @@ class DatabaseService {
     return _followUpsBox!.watch();
   }
 
+  // Invoices CRUD
+  static Future<void> saveInvoice(Invoice invoice) async {
+    await _invoicesBox!.put(invoice.id, invoice);
+  }
+
+  static Future<void> deleteInvoice(String id) async {
+    await _invoicesBox!.delete(id);
+  }
+
+  /// Returns all invoices globally across the app (independent of selected book).
+  static List<Invoice> getInvoices() {
+    if (_invoicesBox == null) return [];
+    return _invoicesBox!.values.toList()
+      ..sort((a, b) {
+        final dateCmp = b.issueDate.compareTo(a.issueDate);
+        if (dateCmp != 0) return dateCmp;
+        return b.createdAt.compareTo(a.createdAt);
+      });
+  }
+
+  static List<Invoice> getAllInvoices() {
+    if (_invoicesBox == null) return [];
+    return _invoicesBox!.values.toList();
+  }
+
   static Future<void> clearAllData() async {
     try {
       for (final box in _transactionsBoxes.values) {
@@ -528,6 +560,7 @@ class DatabaseService {
       await _settingsBox!.clear();
       await _goalsBox!.clear();
       await _followUpsBox!.clear();
+      await _invoicesBox?.clear();
       await _initializeDefaultSettings();
       await _ensureTransactionsBoxOpen(getCurrentBookId());
       if (kDebugMode) {
@@ -551,6 +584,7 @@ class DatabaseService {
       await _settingsBox?.close();
       await _goalsBox?.close();
       await _followUpsBox?.close();
+      await _invoicesBox?.close();
       if (kDebugMode) {
         print('✅ Database closed');
       }
@@ -568,6 +602,7 @@ class DatabaseService {
       'settings': _settingsBox?.length ?? 0,
       'goals': _goalsBox?.length ?? 0,
       'followUps': _followUpsBox?.length ?? 0,
+      'invoices': _invoicesBox?.length ?? 0,
     };
   }
 
@@ -602,11 +637,16 @@ class DatabaseService {
         .map((f) => f.toMap())
         .toList();
 
+    final invoices = (_invoicesBox?.values.toList() ?? [])
+        .map((inv) => inv.toMap())
+        .toList();
+
     return {
       'transactionsByBook': transactionsByBook,
       'settings': settings,
       'goalsByBook': goalsByBook,
       'followUps': followUps,
+      'invoices': invoices,
     };
   }
 
@@ -669,6 +709,14 @@ class DatabaseService {
         for (final item in list) {
           final f = FollowUp.fromMap(Map<String, dynamic>.from(item));
           await _followUpsBox!.put(f.id, f);
+        }
+      }
+
+      if (data.containsKey('invoices') && data['invoices'] != null) {
+        final List list = data['invoices'];
+        for (final item in list) {
+          final inv = Invoice.fromMap(Map<String, dynamic>.from(item));
+          await _invoicesBox!.put(inv.id, inv);
         }
       }
 
