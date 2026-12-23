@@ -123,7 +123,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               builder: (context, snapshot) {
                 final version = snapshot.data != null
                     ? 'Version ${snapshot.data!.version} (${snapshot.data!.buildNumber})'
-                    : 'Version 1.1.4';
+                    : 'Version 1.1.5';
 
                 return ListTile(
                   contentPadding: EdgeInsets.zero,
@@ -145,7 +145,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     showAboutDialog(
                       context: context,
                       applicationName: 'Cash Book',
-                      applicationVersion: snapshot.data?.version ?? '1.1.4',
+                      applicationVersion: snapshot.data?.version ?? '1.1.5',
                       applicationLegalese: '© 2026 ASTech',
                       children: <Widget>[
                         const SizedBox(height: 15),

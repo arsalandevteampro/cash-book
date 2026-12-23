@@ -19,7 +19,7 @@ Future<bool> maybeShowWhatsNewDialog(
     return false;
   }
 
-  String version = '1.1.4';
+  String version = '1.1.5';
   try {
     final info = await PackageInfo.fromPlatform();
     if (info.version.trim().isNotEmpty) {
